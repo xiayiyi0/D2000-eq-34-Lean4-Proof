@@ -1,5 +1,9 @@
 name = "domino32"
 version = "1.0.0"
+# Default Lake targets build all static theory, verifier, and bridge modules.
+# The 24 generated box certificates (Box_4x8 .. Box_8x9) and the final closure
+# modules (All24Numeric, PhaseDSwar.All24, Statement) are built end-to-end by
+# `./reproduce.sh`.
 defaultTargets = ["Domino32", "PhaseDCompute", "PhaseDSwar"]
 
 [[lean_lib]]
