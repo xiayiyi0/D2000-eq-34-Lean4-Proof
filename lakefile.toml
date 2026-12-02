@@ -1,0 +1,22 @@
+name = "domino32"
+version = "1.0.0"
+defaultTargets = ["Domino32", "PhaseDCompute", "PhaseDSwar"]
+
+[[lean_lib]]
+name = "Domino32"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PhaseDCompute"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PhaseDSwar"
+srcDir = "lean"
+roots = [
+  "PhaseDSwar.BrokenDP",
+  "PhaseDSwar.PlainVec",
+  "PhaseDSwar.Geometry",
+  "PhaseDSwar.PlainChecker",
+  "PhaseDSwar.BridgeCompute",
+]

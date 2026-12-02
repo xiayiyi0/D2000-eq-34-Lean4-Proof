@@ -1,0 +1,24 @@
+PhaseDSwar.All24.hPillar4 : ∀ (a b : Int),
+  (a, b) ∈ Domino32.boxDimensions24 →
+    ∀ (cells : List Domino32.Cell),
+      List.Pairwise (fun x y => Domino32.cellLt x y = true) cells →
+        Domino32.BoardConnected cells →
+          cells.length = 32 → Domino32.InTrueBox a b cells → Domino32.TilingCount cells ≠ 2000
+@PhaseDSwar.All24.no32 : ∀ {cells : List Domino32.Cell},
+  List.Pairwise (fun a b => Domino32.cellLt a b = true) cells →
+    Domino32.BoardConnected cells → cells.length = 32 → Domino32.TilingCount cells ≠ 2000
+@PhaseDSwar.All24.no_below_34 : ∀ {cells : List Domino32.Cell},
+  List.Pairwise (fun a b => Domino32.cellLt a b = true) cells →
+    Domino32.BoardConnected cells → cells.length < 34 → Domino32.TilingCount cells ≠ 2000
+Domino32.kotani_witness : Domino32.kotaniCells.length = 34 ∧
+  Domino32.BoardConnected Domino32.kotaniCells ∧ Domino32.TilingCount Domino32.kotaniCells = 2000
+PhaseDSwar.All24.D_2000_eq_34 : (∃ cells,
+    cells.length = 34 ∧ Domino32.BoardConnected cells ∧ Domino32.TilingCount cells = 2000) ∧
+  ∀ (cells : List Domino32.Cell),
+    List.Pairwise (fun a b => Domino32.cellLt a b = true) cells →
+      Domino32.BoardConnected cells → cells.length < 34 → Domino32.TilingCount cells ≠ 2000
+'PhaseDSwar.All24.hPillar4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseDSwar.All24.no32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseDSwar.All24.no_below_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino32.kotani_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseDSwar.All24.D_2000_eq_34' depends on axioms: [propext, Classical.choice, Quot.sound]

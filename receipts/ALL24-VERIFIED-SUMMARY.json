@@ -1,0 +1,4793 @@
+{
+  "verified_count": 24,
+  "namespace": "PhaseDCompute",
+  "total_search_nodes": 916134,
+  "total_w_vecs": 62899,
+  "total_agg_vecs": 41043,
+  "total_w_steps": 902805,
+  "total_wall_sec": 10531.22,
+  "total_cpu_sec": 113789.61,
+  "all24_olean_sha256": "8e2e03102e973859184714cf435c34d219b66107027137a3bf60ea58d7c07e63",
+  "boxes": [
+    {
+      "box": "4x8",
+      "boxMod": "Box_4x8",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 9,
+        "w_vecs": 16,
+        "agg_vecs": 0,
+        "w_steps": 0,
+        "ge_checks": 0,
+        "w_shards": 0,
+        "agg_shards": 0,
+        "search_shards": 0,
+        "split_nodes": 0
+      },
+      "wall_sec": 8.07,
+      "cpu_sec": 4.95,
+      "speedup": 0.61,
+      "axioms": {
+        "Box_4x8.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_4x8.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "8e2fe53d8950c50e6c128b31f56af5045fdcd357039915ba6c8051aae32cdec5",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.2
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.2
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 0.45
+        }
+      ],
+      "verified_at": "2026-12-02T05:35:26Z"
+    },
+    {
+      "box": "4x9",
+      "boxMod": "Box_4x9",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 566,
+        "w_vecs": 305,
+        "agg_vecs": 176,
+        "w_steps": 642,
+        "ge_checks": 448,
+        "w_shards": 0,
+        "agg_shards": 0,
+        "search_shards": 2,
+        "split_nodes": 1
+      },
+      "wall_sec": 22.96,
+      "cpu_sec": 23.15,
+      "speedup": 1.01,
+      "axioms": {
+        "Box_4x9.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_4x9.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "fcf2c23faf1e1ca04ee2ab534b79fdcde7a4a1ea50f1259cb4183c0b9b24c5d7",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.76
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 1.18
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.72
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 1.14
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.73
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 1.15
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.72
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 1.1
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.8
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 1.21
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.65
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 1.01
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.66
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.72
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "Search_shards",
+          "count": 2,
+          "wall_sec": 4.8
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 0.37
+        }
+      ],
+      "verified_at": "2026-12-02T05:33:29Z"
+    },
+    {
+      "box": "4x10",
+      "boxMod": "Box_4x10",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 1796,
+        "w_vecs": 623,
+        "agg_vecs": 487,
+        "w_steps": 2260,
+        "ge_checks": 1173,
+        "w_shards": 0,
+        "agg_shards": 0,
+        "search_shards": 5,
+        "split_nodes": 1
+      },
+      "wall_sec": 47.6,
+      "cpu_sec": 67.96,
+      "speedup": 1.43,
+      "axioms": {
+        "Box_4x10.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_4x10.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "cc5b8008d420d8a5b4fdaf066c71c5f66ef3df78023885df67afbcba5664401e",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 1.06
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 2.42
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 2.22
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 3.15
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 2.23
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 3.27
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 2.21
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 3.65
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 1.99
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 4.04
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 2.2
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 3.86
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 2.04
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 2.83
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.85
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 1.2
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "Search_shards",
+          "count": 5,
+          "wall_sec": 5.61
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 0.39
+        }
+      ],
+      "verified_at": "2026-12-02T05:39:04Z"
+    },
+    {
+      "box": "4x11",
+      "boxMod": "Box_4x11",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 1586,
+        "w_vecs": 737,
+        "agg_vecs": 634,
+        "w_steps": 2963,
+        "ge_checks": 1506,
+        "w_shards": 10,
+        "agg_shards": 0,
+        "search_shards": 6,
+        "split_nodes": 2
+      },
+      "wall_sec": 64.27,
+      "cpu_sec": 89.21,
+      "speedup": 1.39,
+      "axioms": {
+        "Box_4x11.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_4x11.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "afc3717d97574ea05427bd745d96dc88ef8e8e4b999b635aa2445c5598096f94",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.54
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.82
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 1.74
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 1.58
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 2.96
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 3.37
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 2,
+          "wall_sec": 4.29
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 4.78
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 2,
+          "wall_sec": 3.21
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 4.93
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 2,
+          "wall_sec": 4.09
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 4.67
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 2,
+          "wall_sec": 4.13
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 3.69
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 2,
+          "wall_sec": 3.18
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 2.0
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 3.13
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.84
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 1.1
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "W_11",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Agg_11",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Search_shards",
+          "count": 6,
+          "wall_sec": 5.91
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 0.46
+        }
+      ],
+      "verified_at": "2026-12-02T05:40:08Z"
+    },
+    {
+      "box": "4x12",
+      "boxMod": "Box_4x12",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 862,
+        "w_vecs": 663,
+        "agg_vecs": 598,
+        "w_steps": 2617,
+        "ge_checks": 1408,
+        "w_shards": 4,
+        "agg_shards": 0,
+        "search_shards": 3,
+        "split_nodes": 1
+      },
+      "wall_sec": 59.21,
+      "cpu_sec": 70.54,
+      "speedup": 1.19,
+      "axioms": {
+        "Box_4x12.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_4x12.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "77541725f53acd208599a4db7d77fa3fab51c85939371e0b13af21ed6b9699a6",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.59
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 1.25
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.96
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 1.96
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 1.73
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 3.01
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 2.41
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 4.31
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 4.14
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 2,
+          "wall_sec": 2.8
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 4.52
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 2,
+          "wall_sec": 4.12
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 3.52
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 4.53
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 2.19
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 3.58
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 1.33
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 2.42
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.78
+        },
+        {
+          "stage": "W_11",
+          "count": 1,
+          "wall_sec": 1.09
+        },
+        {
+          "stage": "Agg_11",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "W_12",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_12",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "Search_shards",
+          "count": 3,
+          "wall_sec": 4.83
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 0.35
+        }
+      ],
+      "verified_at": "2026-12-02T05:38:17Z"
+    },
+    {
+      "box": "4x13",
+      "boxMod": "Box_4x13",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 285,
+        "w_vecs": 411,
+        "agg_vecs": 375,
+        "w_steps": 1350,
+        "ge_checks": 877,
+        "w_shards": 0,
+        "agg_shards": 0,
+        "search_shards": 0,
+        "split_nodes": 0
+      },
+      "wall_sec": 37.47,
+      "cpu_sec": 37.05,
+      "speedup": 0.99,
+      "axioms": {
+        "Box_4x13.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_4x13.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "64d689a2809d0fdafd04fc2b08582975f0a8c9f9e1ec025adeb58a565eb591cc",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.41
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.77
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 1.02
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.82
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 1.45
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 1.07
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 1.91
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 1.41
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 2.63
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 1.78
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 2.8
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 1.68
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 2.6
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 1.26
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 2.31
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 1.05
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 1.71
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.76
+        },
+        {
+          "stage": "W_11",
+          "count": 1,
+          "wall_sec": 1.19
+        },
+        {
+          "stage": "Agg_11",
+          "count": 1,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "W_12",
+          "count": 1,
+          "wall_sec": 0.76
+        },
+        {
+          "stage": "Agg_12",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_13",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_13",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 4.87
+        }
+      ],
+      "verified_at": "2026-12-02T05:36:28Z"
+    },
+    {
+      "box": "5x7",
+      "boxMod": "Box_5x7",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 255,
+        "w_vecs": 466,
+        "agg_vecs": 141,
+        "w_steps": 587,
+        "ge_checks": 877,
+        "w_shards": 0,
+        "agg_shards": 0,
+        "search_shards": 0,
+        "split_nodes": 0
+      },
+      "wall_sec": 24.24,
+      "cpu_sec": 23.86,
+      "speedup": 0.98,
+      "axioms": {
+        "Box_5x7.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_5x7.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "e3c681d45bf4bcbd2463b379bfdbfcf5af244cf34a70f7114175b878054e9a1d",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 1.02
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 1.5
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 1.71
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 1.89
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 1.6
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 1.39
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 1.8
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 1.14
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 1.5
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 1.3
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 1.64
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.76
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 5.41
+        }
+      ],
+      "verified_at": "2026-12-02T05:35:50Z"
+    },
+    {
+      "box": "5x8",
+      "boxMod": "Box_5x8",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 3098,
+        "w_vecs": 2414,
+        "agg_vecs": 1272,
+        "w_steps": 8910,
+        "ge_checks": 7026,
+        "w_shards": 105,
+        "agg_shards": 275,
+        "search_shards": 27,
+        "split_nodes": 11
+      },
+      "wall_sec": 45.65,
+      "cpu_sec": 422.17,
+      "speedup": 9.25,
+      "axioms": {
+        "Box_5x8.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_5x8.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "e213a0295f52447a95917edcde3972403860fa17ad2738588f39c26e17b90eb9",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 3,
+          "wall_sec": 0.93
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 30,
+          "wall_sec": 0.95
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 10,
+          "wall_sec": 1.78
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 42,
+          "wall_sec": 1.31
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 15,
+          "wall_sec": 1.78
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 50,
+          "wall_sec": 1.49
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 22,
+          "wall_sec": 2.47
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 57,
+          "wall_sec": 1.79
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 20,
+          "wall_sec": 2.5
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 55,
+          "wall_sec": 1.84
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 26,
+          "wall_sec": 3.1
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 38,
+          "wall_sec": 1.43
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 9,
+          "wall_sec": 1.93
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 3,
+          "wall_sec": 0.53
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.47
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "Search_shards",
+          "count": 27,
+          "wall_sec": 12.67
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 3.07
+        }
+      ],
+      "verified_at": "2026-12-02T06:05:04Z"
+    },
+    {
+      "box": "5x9",
+      "boxMod": "Box_5x9",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 7744,
+        "w_vecs": 1973,
+        "agg_vecs": 1500,
+        "w_steps": 10731,
+        "ge_checks": 8040,
+        "w_shards": 117,
+        "agg_shards": 242,
+        "search_shards": 61,
+        "split_nodes": 22
+      },
+      "wall_sec": 71.74,
+      "cpu_sec": 694.33,
+      "speedup": 9.68,
+      "axioms": {
+        "Box_5x9.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_5x9.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "376e0f01de622aba2ff6e5ce667921eee01f3ac21cb48073016f07d4468af477",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 2,
+          "wall_sec": 0.93
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 20,
+          "wall_sec": 0.9
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 8,
+          "wall_sec": 1.5
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 36,
+          "wall_sec": 1.43
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 13,
+          "wall_sec": 1.92
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 46,
+          "wall_sec": 1.58
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 23,
+          "wall_sec": 3.0
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 47,
+          "wall_sec": 1.56
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 24,
+          "wall_sec": 3.31
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 44,
+          "wall_sec": 1.64
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 24,
+          "wall_sec": 3.81
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 32,
+          "wall_sec": 1.19
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 17,
+          "wall_sec": 2.54
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 17,
+          "wall_sec": 0.85
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 6,
+          "wall_sec": 2.08
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.54
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.4
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.34
+        },
+        {
+          "stage": "Search_shards",
+          "count": 61,
+          "wall_sec": 30.27
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 6.37
+        }
+      ],
+      "verified_at": "2026-12-02T06:07:20Z"
+    },
+    {
+      "box": "5x10",
+      "boxMod": "Box_5x10",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 7257,
+        "w_vecs": 2045,
+        "agg_vecs": 1633,
+        "w_steps": 11826,
+        "ge_checks": 8643,
+        "w_shards": 123,
+        "agg_shards": 266,
+        "search_shards": 58,
+        "split_nodes": 21
+      },
+      "wall_sec": 78.05,
+      "cpu_sec": 720.06,
+      "speedup": 9.23,
+      "axioms": {
+        "Box_5x10.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_5x10.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "50c115ecbb48e7f027bf5673c834aa8a5b63335f0a97a3ad76c6fd5f56a8a4cf",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.99
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 15,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 5,
+          "wall_sec": 1.89
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 27,
+          "wall_sec": 1.13
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 10,
+          "wall_sec": 1.8
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 39,
+          "wall_sec": 1.45
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 17,
+          "wall_sec": 2.39
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 50,
+          "wall_sec": 1.88
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 22,
+          "wall_sec": 3.72
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 49,
+          "wall_sec": 1.85
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 26,
+          "wall_sec": 4.22
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 41,
+          "wall_sec": 1.6
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 22,
+          "wall_sec": 4.34
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 28,
+          "wall_sec": 1.13
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 15,
+          "wall_sec": 2.68
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 15,
+          "wall_sec": 0.66
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 6,
+          "wall_sec": 2.37
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Agg_9_shards",
+          "count": 2,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "Search_shards",
+          "count": 58,
+          "wall_sec": 29.52
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 6.19
+        }
+      ],
+      "verified_at": "2026-12-02T06:08:38Z"
+    },
+    {
+      "box": "5x11",
+      "boxMod": "Box_5x11",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 3773,
+        "w_vecs": 1744,
+        "agg_vecs": 1361,
+        "w_steps": 9488,
+        "ge_checks": 7074,
+        "w_shards": 97,
+        "agg_shards": 232,
+        "search_shards": 37,
+        "split_nodes": 16
+      },
+      "wall_sec": 64.16,
+      "cpu_sec": 486.92,
+      "speedup": 7.59,
+      "axioms": {
+        "Box_5x11.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_5x11.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "dec0e3ac33f56a852d7d531a69cf8b052fbefc53fd7c69319c40f628ffba7d2a",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.77
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 10,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 4,
+          "wall_sec": 1.76
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 18,
+          "wall_sec": 0.84
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 6,
+          "wall_sec": 2.0
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 26,
+          "wall_sec": 0.94
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 12,
+          "wall_sec": 2.01
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 34,
+          "wall_sec": 1.26
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.34
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 15,
+          "wall_sec": 2.32
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 42,
+          "wall_sec": 1.53
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 18,
+          "wall_sec": 3.78
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 38,
+          "wall_sec": 1.47
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 16,
+          "wall_sec": 2.4
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 29,
+          "wall_sec": 1.17
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 13,
+          "wall_sec": 2.42
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 20,
+          "wall_sec": 1.0
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 9,
+          "wall_sec": 2.61
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_9_shards",
+          "count": 13,
+          "wall_sec": 0.67
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_10_shards",
+          "count": 4,
+          "wall_sec": 2.46
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Agg_10_shards",
+          "count": 2,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_11",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "Agg_11",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "Search_shards",
+          "count": 37,
+          "wall_sec": 19.57
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 4.68
+        }
+      ],
+      "verified_at": "2026-12-02T06:06:08Z"
+    },
+    {
+      "box": "5x12",
+      "boxMod": "Box_5x12",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 528,
+        "w_vecs": 1058,
+        "agg_vecs": 681,
+        "w_steps": 4233,
+        "ge_checks": 3322,
+        "w_shards": 20,
+        "agg_shards": 0,
+        "search_shards": 3,
+        "split_nodes": 1
+      },
+      "wall_sec": 137.0,
+      "cpu_sec": 177.35,
+      "speedup": 1.29,
+      "axioms": {
+        "Box_5x12.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_5x12.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "34d3c7123a71d7830e0fc132f541b5fe6932e475ec1127d078ffeda4408c55ed",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.64
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 1.09
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 1.67
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 2.97
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 3.37
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 7.21
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 3,
+          "wall_sec": 3.76
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 11.58
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 2,
+          "wall_sec": 4.29
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 17.0
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 4,
+          "wall_sec": 3.08
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 17.54
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 4,
+          "wall_sec": 2.73
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 15.14
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 3,
+          "wall_sec": 4.22
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 9.63
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 2,
+          "wall_sec": 3.89
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 4.35
+        },
+        {
+          "stage": "W_10_shards",
+          "count": 2,
+          "wall_sec": 4.24
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 1.75
+        },
+        {
+          "stage": "W_11",
+          "count": 1,
+          "wall_sec": 2.98
+        },
+        {
+          "stage": "Agg_11",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "W_12",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "Agg_12",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "Search_shards",
+          "count": 3,
+          "wall_sec": 9.69
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 0.53
+        }
+      ],
+      "verified_at": "2026-12-02T05:42:25Z"
+    },
+    {
+      "box": "6x6",
+      "boxMod": "Box_6x6",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 1520,
+        "w_vecs": 528,
+        "agg_vecs": 157,
+        "w_steps": 982,
+        "ge_checks": 974,
+        "w_shards": 12,
+        "agg_shards": 0,
+        "search_shards": 11,
+        "split_nodes": 3
+      },
+      "wall_sec": 49.8,
+      "cpu_sec": 97.88,
+      "speedup": 1.97,
+      "axioms": {
+        "Box_6x6.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_6x6.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "3c4f05e3a083be33208422d96c9db27096cc0f3d45e61e1a8270972a5e6cb2f2",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.31
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 2,
+          "wall_sec": 1.93
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 4.18
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 3,
+          "wall_sec": 2.4
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 6.83
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 2,
+          "wall_sec": 2.63
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 4.84
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 3,
+          "wall_sec": 2.19
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 6.5
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 2,
+          "wall_sec": 1.94
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 1.41
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Search_shards",
+          "count": 11,
+          "wall_sec": 7.89
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 4.24
+        }
+      ],
+      "verified_at": "2026-12-02T05:37:17Z"
+    },
+    {
+      "box": "6x7",
+      "boxMod": "Box_6x7",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 32785,
+        "w_vecs": 1516,
+        "agg_vecs": 1018,
+        "w_steps": 9946,
+        "ge_checks": 5582,
+        "w_shards": 131,
+        "agg_shards": 300,
+        "search_shards": 264,
+        "split_nodes": 88
+      },
+      "wall_sec": 180.59,
+      "cpu_sec": 1802.17,
+      "speedup": 9.98,
+      "axioms": {
+        "Box_6x7.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_6x7.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "a94759c080a9649be5c0b24c146fb19ee92999bff40529b394058b3001efe0f7",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 6,
+          "wall_sec": 1.04
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 57,
+          "wall_sec": 1.53
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 26,
+          "wall_sec": 3.72
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 69,
+          "wall_sec": 2.12
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.55
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 29,
+          "wall_sec": 4.44
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 68,
+          "wall_sec": 2.13
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.54
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 34,
+          "wall_sec": 4.89
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 64,
+          "wall_sec": 1.99
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.53
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 27,
+          "wall_sec": 4.83
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 40,
+          "wall_sec": 1.52
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 9,
+          "wall_sec": 2.99
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 2,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.2
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.2
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Search_shards",
+          "count": 264,
+          "wall_sec": 88.91
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 53.44
+        }
+      ],
+      "verified_at": "2026-12-02T06:15:37Z"
+    },
+    {
+      "box": "6x8",
+      "boxMod": "Box_6x8",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 94092,
+        "w_vecs": 5821,
+        "agg_vecs": 4202,
+        "w_steps": 52828,
+        "ge_checks": 22743,
+        "w_shards": 415,
+        "agg_shards": 428,
+        "search_shards": 675,
+        "split_nodes": 213
+      },
+      "wall_sec": 519.75,
+      "cpu_sec": 5817.19,
+      "speedup": 11.19,
+      "axioms": {
+        "Box_6x8.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_6x8.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "97941b7c80326de8d9495292cf328d7b89c8eba426ac8efd990de059185dcc94",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 10,
+          "wall_sec": 1.3
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 73,
+          "wall_sec": 2.64
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 67,
+          "wall_sec": 7.9
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 71,
+          "wall_sec": 4.19
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 78,
+          "wall_sec": 12.3
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 73,
+          "wall_sec": 5.55
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 75,
+          "wall_sec": 14.49
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.46
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 74,
+          "wall_sec": 5.99
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 74,
+          "wall_sec": 17.6
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.49
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 65,
+          "wall_sec": 5.02
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.46
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 68,
+          "wall_sec": 17.36
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 69,
+          "wall_sec": 3.22
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 43,
+          "wall_sec": 6.42
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.47
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 3,
+          "wall_sec": 0.67
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "Search_shards",
+          "count": 675,
+          "wall_sec": 267.62
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 138.12
+        }
+      ],
+      "verified_at": "2026-12-02T06:53:19Z"
+    },
+    {
+      "box": "6x9",
+      "boxMod": "Box_6x9",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 89300,
+        "w_vecs": 2068,
+        "agg_vecs": 1682,
+        "w_steps": 20738,
+        "ge_checks": 8944,
+        "w_shards": 297,
+        "agg_shards": 415,
+        "search_shards": 728,
+        "split_nodes": 252
+      },
+      "wall_sec": 495.21,
+      "cpu_sec": 5104.45,
+      "speedup": 10.31,
+      "axioms": {
+        "Box_6x9.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_6x9.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "ada26367cc9a2a35ff508c68ce6fe4bbbc1f78771250737a246be07ca620ee56",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 2,
+          "wall_sec": 1.22
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 36,
+          "wall_sec": 1.07
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 14,
+          "wall_sec": 2.55
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 66,
+          "wall_sec": 1.93
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 24,
+          "wall_sec": 4.12
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 80,
+          "wall_sec": 2.54
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 49,
+          "wall_sec": 6.54
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.4
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 60,
+          "wall_sec": 2.62
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.41
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 67,
+          "wall_sec": 9.03
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.52
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 79,
+          "wall_sec": 2.87
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 70,
+          "wall_sec": 9.48
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 61,
+          "wall_sec": 2.36
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.6
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 53,
+          "wall_sec": 7.41
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.55
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 31,
+          "wall_sec": 1.4
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.47
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 18,
+          "wall_sec": 3.39
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.4
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 2,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.37
+        },
+        {
+          "stage": "Search_shards",
+          "count": 728,
+          "wall_sec": 267.61
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 157.7
+        }
+      ],
+      "verified_at": "2026-12-02T06:44:39Z"
+    },
+    {
+      "box": "6x10",
+      "boxMod": "Box_6x10",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 37210,
+        "w_vecs": 1747,
+        "agg_vecs": 1421,
+        "w_steps": 15674,
+        "ge_checks": 7466,
+        "w_shards": 235,
+        "agg_shards": 427,
+        "search_shards": 369,
+        "split_nodes": 128
+      },
+      "wall_sec": 269.02,
+      "cpu_sec": 2709.43,
+      "speedup": 10.07,
+      "axioms": {
+        "Box_6x10.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_6x10.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "ec3e49b74e0a2e92ce85932375fd08c671f3749c76ed84f8f74970ae09a7b89f",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 2,
+          "wall_sec": 1.03
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 24,
+          "wall_sec": 0.71
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 10,
+          "wall_sec": 2.07
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 44,
+          "wall_sec": 1.24
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 13,
+          "wall_sec": 2.78
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 64,
+          "wall_sec": 1.82
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.7
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 29,
+          "wall_sec": 4.56
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 83,
+          "wall_sec": 2.6
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.75
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 40,
+          "wall_sec": 6.47
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 80,
+          "wall_sec": 2.68
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.79
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 52,
+          "wall_sec": 7.44
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.51
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 65,
+          "wall_sec": 2.33
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 49,
+          "wall_sec": 6.98
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 41,
+          "wall_sec": 1.77
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 31,
+          "wall_sec": 4.66
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 22,
+          "wall_sec": 1.2
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.4
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 9,
+          "wall_sec": 2.39
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.34
+        },
+        {
+          "stage": "Agg_9_shards",
+          "count": 4,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.32
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.22
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.41
+        },
+        {
+          "stage": "Search_shards",
+          "count": 369,
+          "wall_sec": 128.69
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 76.15
+        }
+      ],
+      "verified_at": "2026-12-02T06:36:24Z"
+    },
+    {
+      "box": "6x11",
+      "boxMod": "Box_6x11",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 2888,
+        "w_vecs": 1060,
+        "agg_vecs": 751,
+        "w_steps": 6040,
+        "ge_checks": 3795,
+        "w_shards": 84,
+        "agg_shards": 224,
+        "search_shards": 41,
+        "split_nodes": 20
+      },
+      "wall_sec": 87.09,
+      "cpu_sec": 603.41,
+      "speedup": 6.93,
+      "axioms": {
+        "Box_6x11.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_6x11.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "fe3269688fd272f2ade5a39422aa478c2fcdc5a446679c916f737b5cb908b872",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.95
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 11,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 4,
+          "wall_sec": 1.56
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 21,
+          "wall_sec": 0.79
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 5,
+          "wall_sec": 2.39
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 29,
+          "wall_sec": 0.87
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.43
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 10,
+          "wall_sec": 2.31
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 36,
+          "wall_sec": 1.27
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 12,
+          "wall_sec": 2.45
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 34,
+          "wall_sec": 1.26
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.43
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 15,
+          "wall_sec": 2.61
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 33,
+          "wall_sec": 1.42
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 14,
+          "wall_sec": 2.44
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 29,
+          "wall_sec": 1.12
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 12,
+          "wall_sec": 2.58
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 19,
+          "wall_sec": 1.02
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 9,
+          "wall_sec": 2.48
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "Agg_9_shards",
+          "count": 12,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.33
+        },
+        {
+          "stage": "W_10_shards",
+          "count": 3,
+          "wall_sec": 2.19
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.44
+        },
+        {
+          "stage": "W_11",
+          "count": 1,
+          "wall_sec": 0.49
+        },
+        {
+          "stage": "Agg_11",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "Search_shards",
+          "count": 41,
+          "wall_sec": 35.07
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 9.54
+        }
+      ],
+      "verified_at": "2026-12-02T06:03:57Z"
+    },
+    {
+      "box": "7x7",
+      "boxMod": "Box_7x7",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 163006,
+        "w_vecs": 3988,
+        "agg_vecs": 2787,
+        "w_steps": 67754,
+        "ge_checks": 32816,
+        "w_shards": 414,
+        "agg_shards": 372,
+        "search_shards": 627,
+        "split_nodes": 166
+      },
+      "wall_sec": 1022.75,
+      "cpu_sec": 12285.75,
+      "speedup": 12.01,
+      "axioms": {
+        "Box_7x7.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_7x7.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "09f0035a03e54b54d67deb01823cbca34054bc164e423f04c234de97425ce2a3",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 12,
+          "wall_sec": 1.94
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 56,
+          "wall_sec": 3.29
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.46
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 83,
+          "wall_sec": 10.91
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.43
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 83,
+          "wall_sec": 8.49
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.54
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 86,
+          "wall_sec": 21.71
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.56
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 59,
+          "wall_sec": 16.02
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.39
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 79,
+          "wall_sec": 33.88
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.54
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 81,
+          "wall_sec": 9.24
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 81,
+          "wall_sec": 38.56
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 77,
+          "wall_sec": 5.64
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 73,
+          "wall_sec": 19.28
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.6
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 16,
+          "wall_sec": 0.74
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.41
+        },
+        {
+          "stage": "Search_shards",
+          "count": 627,
+          "wall_sec": 621.87
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 220.83
+        }
+      ],
+      "verified_at": "2026-12-02T07:25:59Z"
+    },
+    {
+      "box": "7x8",
+      "boxMod": "Box_7x8",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 154251,
+        "w_vecs": 14022,
+        "agg_vecs": 7756,
+        "w_steps": 287145,
+        "ge_checks": 87827,
+        "w_shards": 477,
+        "agg_shards": 490,
+        "search_shards": 654,
+        "split_nodes": 182
+      },
+      "wall_sec": 1646.71,
+      "cpu_sec": 20172.9,
+      "speedup": 12.25,
+      "axioms": {
+        "Box_7x8.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_7x8.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "02dc83ea18166ef9388dd85eeda85cf44b365dd246e498d3885a0b4f43eba91c",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 25,
+          "wall_sec": 3.56
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 63,
+          "wall_sec": 6.8
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 74,
+          "wall_sec": 20.38
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.4
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 89,
+          "wall_sec": 39.65
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 75,
+          "wall_sec": 65.23
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 80,
+          "wall_sec": 82.56
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.47
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 77,
+          "wall_sec": 107.47
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 77,
+          "wall_sec": 106.31
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.53
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 75,
+          "wall_sec": 103.8
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.55
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 81,
+          "wall_sec": 46.63
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.62
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 76,
+          "wall_sec": 87.3
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.72
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 76,
+          "wall_sec": 10.59
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 75,
+          "wall_sec": 32.25
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.75
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 24,
+          "wall_sec": 1.51
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "Search_shards",
+          "count": 654,
+          "wall_sec": 679.87
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 240.13
+        }
+      ],
+      "verified_at": "2026-12-02T07:53:26Z"
+    },
+    {
+      "box": "7x9",
+      "boxMod": "Box_7x9",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 92811,
+        "w_vecs": 3628,
+        "agg_vecs": 2445,
+        "w_steps": 58976,
+        "ge_checks": 27793,
+        "w_shards": 504,
+        "agg_shards": 519,
+        "search_shards": 739,
+        "split_nodes": 238
+      },
+      "wall_sec": 937.88,
+      "cpu_sec": 9942.94,
+      "speedup": 10.6,
+      "axioms": {
+        "Box_7x9.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_7x9.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "982809c3d67b50f0a77840d88a6a8ea229381115a59e7e95ed61a0fab9eb1c8e",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 6,
+          "wall_sec": 1.75
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 70,
+          "wall_sec": 2.21
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.41
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 44,
+          "wall_sec": 5.6
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.35
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 78,
+          "wall_sec": 3.78
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.52
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 70,
+          "wall_sec": 11.32
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 68,
+          "wall_sec": 5.39
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.59
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 82,
+          "wall_sec": 19.59
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 69,
+          "wall_sec": 7.37
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.59
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 81,
+          "wall_sec": 23.9
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 72,
+          "wall_sec": 7.2
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 81,
+          "wall_sec": 24.78
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.66
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 76,
+          "wall_sec": 5.43
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.69
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 75,
+          "wall_sec": 19.1
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 68,
+          "wall_sec": 3.7
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 63,
+          "wall_sec": 12.25
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.56
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 18,
+          "wall_sec": 1.15
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.47
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 2,
+          "wall_sec": 1.37
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.44
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.49
+        },
+        {
+          "stage": "Search_shards",
+          "count": 739,
+          "wall_sec": 478.81
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 290.21
+        }
+      ],
+      "verified_at": "2026-12-02T07:08:57Z"
+    },
+    {
+      "box": "7x10",
+      "boxMod": "Box_7x10",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 7899,
+        "w_vecs": 2195,
+        "agg_vecs": 1043,
+        "w_steps": 17531,
+        "ge_checks": 10948,
+        "w_shards": 329,
+        "agg_shards": 518,
+        "search_shards": 97,
+        "split_nodes": 33
+      },
+      "wall_sec": 238.35,
+      "cpu_sec": 2593.31,
+      "speedup": 10.88,
+      "axioms": {
+        "Box_7x10.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_7x10.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "f173bd78efcec28c05cf0c03e5d0390fdeaa9f0e99022256eeb3a2d7010b37aa",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.27
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 2,
+          "wall_sec": 1.53
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.24
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 49,
+          "wall_sec": 1.31
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.38
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 13,
+          "wall_sec": 2.24
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.28
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 78,
+          "wall_sec": 2.06
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.51
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 30,
+          "wall_sec": 4.86
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.36
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 78,
+          "wall_sec": 2.57
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.55
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 51,
+          "wall_sec": 6.86
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.51
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 69,
+          "wall_sec": 2.99
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 56,
+          "wall_sec": 8.59
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.53
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 67,
+          "wall_sec": 3.03
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.61
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 58,
+          "wall_sec": 8.41
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.64
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 63,
+          "wall_sec": 3.03
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.59
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 57,
+          "wall_sec": 8.59
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.58
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 70,
+          "wall_sec": 3.1
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.64
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 39,
+          "wall_sec": 6.3
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.53
+        },
+        {
+          "stage": "Agg_8_shards",
+          "count": 44,
+          "wall_sec": 1.94
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.5
+        },
+        {
+          "stage": "W_9_shards",
+          "count": 23,
+          "wall_sec": 4.72
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 0.44
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "W_10",
+          "count": 1,
+          "wall_sec": 0.82
+        },
+        {
+          "stage": "Agg_10",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.43
+        },
+        {
+          "stage": "Search_shards",
+          "count": 97,
+          "wall_sec": 120.64
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 34.02
+        }
+      ],
+      "verified_at": "2026-12-02T06:12:36Z"
+    },
+    {
+      "box": "8x8",
+      "boxMod": "Box_8x8",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 188023,
+        "w_vecs": 11828,
+        "agg_vecs": 7850,
+        "w_steps": 288921,
+        "ge_checks": 90040,
+        "w_shards": 493,
+        "agg_shards": 481,
+        "search_shards": 659,
+        "split_nodes": 188
+      },
+      "wall_sec": 3445.76,
+      "cpu_sec": 40455.3,
+      "speedup": 11.74,
+      "axioms": {
+        "Box_8x8.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_8x8.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "83c42c0ca13b1dc73862ce8605d93722fc5170010efa5325fc19bb25f66bf7d0",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 41,
+          "wall_sec": 8.76
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.3
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 64,
+          "wall_sec": 9.69
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.34
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 82,
+          "wall_sec": 31.84
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.45
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 82,
+          "wall_sec": 105.53
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.46
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 72,
+          "wall_sec": 111.3
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.47
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 66,
+          "wall_sec": 398.31
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 78,
+          "wall_sec": 148.12
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 69,
+          "wall_sec": 404.92
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.57
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 81,
+          "wall_sec": 148.69
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.66
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 76,
+          "wall_sec": 182.58
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.62
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 65,
+          "wall_sec": 109.14
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.65
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 77,
+          "wall_sec": 37.97
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.69
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 74,
+          "wall_sec": 40.39
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.7
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 47,
+          "wall_sec": 2.94
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.69
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.26
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.23
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.6
+        },
+        {
+          "stage": "Search_shards",
+          "count": 659,
+          "wall_sec": 1166.88
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 524.92
+        }
+      ],
+      "verified_at": "2026-12-02T08:50:52Z"
+    },
+    {
+      "box": "8x9",
+      "boxMod": "Box_8x9",
+      "namespace": "PhaseDCompute",
+      "stats": {
+        "search_nodes": 24590,
+        "w_vecs": 2043,
+        "agg_vecs": 1073,
+        "w_steps": 20663,
+        "ge_checks": 11668,
+        "w_shards": 521,
+        "agg_shards": 496,
+        "search_shards": 514,
+        "split_nodes": 170
+      },
+      "wall_sec": 977.89,
+      "cpu_sec": 9387.33,
+      "speedup": 9.6,
+      "axioms": {
+        "Box_8x9.validRoot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Box_8x9.box_ne_2000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "search_olean_sha256": "79b62f57a25714a495f159874da75ee7833836ea62dd2e3ab23ce1b91a8af30b",
+      "stages": [
+        {
+          "stage": "BandCols",
+          "count": 1,
+          "wall_sec": 0.29
+        },
+        {
+          "stage": "W_1_shards",
+          "count": 5,
+          "wall_sec": 2.74
+        },
+        {
+          "stage": "W_1",
+          "count": 1,
+          "wall_sec": 0.25
+        },
+        {
+          "stage": "Agg_1_shards",
+          "count": 70,
+          "wall_sec": 1.68
+        },
+        {
+          "stage": "Agg_1",
+          "count": 1,
+          "wall_sec": 0.42
+        },
+        {
+          "stage": "W_2_shards",
+          "count": 46,
+          "wall_sec": 6.73
+        },
+        {
+          "stage": "W_2",
+          "count": 1,
+          "wall_sec": 0.41
+        },
+        {
+          "stage": "Agg_2_shards",
+          "count": 75,
+          "wall_sec": 2.72
+        },
+        {
+          "stage": "Agg_2",
+          "count": 1,
+          "wall_sec": 0.51
+        },
+        {
+          "stage": "W_3_shards",
+          "count": 74,
+          "wall_sec": 11.73
+        },
+        {
+          "stage": "W_3",
+          "count": 1,
+          "wall_sec": 0.49
+        },
+        {
+          "stage": "Agg_3_shards",
+          "count": 66,
+          "wall_sec": 3.89
+        },
+        {
+          "stage": "Agg_3",
+          "count": 1,
+          "wall_sec": 0.63
+        },
+        {
+          "stage": "W_4_shards",
+          "count": 85,
+          "wall_sec": 15.69
+        },
+        {
+          "stage": "W_4",
+          "count": 1,
+          "wall_sec": 0.6
+        },
+        {
+          "stage": "Agg_4_shards",
+          "count": 70,
+          "wall_sec": 4.89
+        },
+        {
+          "stage": "Agg_4",
+          "count": 1,
+          "wall_sec": 0.71
+        },
+        {
+          "stage": "W_5_shards",
+          "count": 89,
+          "wall_sec": 15.79
+        },
+        {
+          "stage": "W_5",
+          "count": 1,
+          "wall_sec": 0.66
+        },
+        {
+          "stage": "Agg_5_shards",
+          "count": 66,
+          "wall_sec": 5.01
+        },
+        {
+          "stage": "Agg_5",
+          "count": 1,
+          "wall_sec": 0.66
+        },
+        {
+          "stage": "W_6_shards",
+          "count": 91,
+          "wall_sec": 16.47
+        },
+        {
+          "stage": "W_6",
+          "count": 1,
+          "wall_sec": 0.72
+        },
+        {
+          "stage": "Agg_6_shards",
+          "count": 81,
+          "wall_sec": 4.91
+        },
+        {
+          "stage": "Agg_6",
+          "count": 1,
+          "wall_sec": 0.67
+        },
+        {
+          "stage": "W_7_shards",
+          "count": 78,
+          "wall_sec": 13.69
+        },
+        {
+          "stage": "W_7",
+          "count": 1,
+          "wall_sec": 0.69
+        },
+        {
+          "stage": "Agg_7_shards",
+          "count": 68,
+          "wall_sec": 3.39
+        },
+        {
+          "stage": "Agg_7",
+          "count": 1,
+          "wall_sec": 0.6
+        },
+        {
+          "stage": "W_8_shards",
+          "count": 53,
+          "wall_sec": 8.28
+        },
+        {
+          "stage": "W_8",
+          "count": 1,
+          "wall_sec": 0.56
+        },
+        {
+          "stage": "Agg_8",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "W_9",
+          "count": 1,
+          "wall_sec": 1.39
+        },
+        {
+          "stage": "Agg_9",
+          "count": 1,
+          "wall_sec": 0.21
+        },
+        {
+          "stage": "Layers",
+          "count": 1,
+          "wall_sec": 0.48
+        },
+        {
+          "stage": "Search_shards",
+          "count": 514,
+          "wall_sec": 476.19
+        },
+        {
+          "stage": "Search",
+          "count": 1,
+          "wall_sec": 370.66
+        }
+      ],
+      "verified_at": "2026-12-02T06:31:55Z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.lake/
+build/
+boxes_20261202/
+tools/gen_box
+*.olean
+*.ilean
+*.aux
+*.log
+!receipts/*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+__pycache__/
