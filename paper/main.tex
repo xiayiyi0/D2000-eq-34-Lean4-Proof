@@ -14,6 +14,7 @@
 \usepackage{microtype}
 \usepackage{tikz}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 
 \geometry{margin=1in}
@@ -28,8 +29,10 @@
   urlcolor=blue!70!black
 }
 
-% Breakable monospace macro for Lean identifiers (breaks cleanly at '.' and '_')
+% Breakable monospace macro for single-token Lean identifiers (no spaces/braces)
 \newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+% Monospace macro preserving spaces and braces
+\newcommand{\ttcode}[1]{{\small\texttt{#1}}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -57,18 +60,18 @@
 For a positive integer $n$, let $D(n)$ denote the minimum number of unit squares in a connected polyomino admitting exactly $n$ domino tilings.
 In May 2000, Erich Friedman's \emph{Math Magic} column posed the question of determining $D(2000)$.
 Constructions by Yoshiyuki Kotani and T.~Arimatsu established the upper bound $D(2000) \le 34$, while growth-rate arguments by Trevor Green and others gave $D(2000) \ge 30$, leaving the exact value open.
-We prove unconditionally that $D(2000) = 34$, and formalize the entire proof from first principles in Lean~4.20.0 with zero external library dependencies (no Mathlib), zero \code{sorry}/\code{admit}, zero \code{native_decide}, and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}.
+We prove unconditionally that $D(2000) = 34$, and formalize the entire proof from first principles in Lean~4.20.0 with zero external library dependencies (no Mathlib), zero \code{sorry}/\code{admit}, zero \code{native_decide}, and strictly standard axioms \ttcode{[propext, Classical.choice, Quot.sound]}.
 
 The proof combines four formally verified pillars:
 (1) Kotani's 34-cell connected polyomino with exactly $2000$ domino tilings;
 (2) a pure-$\Q$ Kasteleyn--determinant and Schur-monotonicity bound proving $T(B) \le 1894 < 2000$ for every 32-cell board with at most $46$ internal edges;
-(3) a combinatorial reduction using forced-tail iteration (reducing $|B| < 32$ directly to $|B| = 32$), a 3-row Fibonacci bound ($T(B) \le F_{17} = 1597$), and the run-excess identity $128 - 2E(B) = 2(a+b+\sigma)$ to restrict remaining 32-cell boards to $24$ explicit bounding boxes $(a,b)$ with $4 \le a \le b$ and $a+b \le 17$;
+(3) a combinatorial reduction using forced-tail iteration (reducing $|B| < 32$ directly to $|B| = 32$), a width-3 strip Fibonacci bound ($T(B) \le F_{17} = 1597$), and the run-excess identity $128 - 2E(B) = 2(a+b+\sigma)$ to restrict remaining 32-cell boards to $24$ explicit bounding boxes $(a,b)$ with $4 \le a \le b$ and $a+b \le 17$;
 and (4) an exact, symmetry-free, saturation-free broken-profile dynamic-programming certificate exhaustively ruling out all $24$ remaining boxes via $916{,}134$ search nodes and $902{,}805$ exact upper-bound table steps ($1{,}818{,}939$ pure-kernel \code{decide} steps in total).
 \end{abstract}
 
 \section{Introduction}
 
-A \emph{polyomino} (or \emph{board}) is a finite set $B \subset \Z^2$ of unit squares that is edge-connected in the integer grid graph $G(\Z^2)$, where two cells $(x_1,y_1), (x_2,y_2) \in \Z^2$ are adjacent iff $|x_1-x_2| + |y_1-y_2| = 1$.
+A \emph{polyomino} (or \emph{board}) is a finite set $B \subset \Z^2$ of unit squares that is edge-connected in the integer grid graph $G(\Z^2)$, where two cells $(r_1,c_1), (r_2,c_2) \in \Z^2$ are adjacent iff $|r_1-r_2| + |c_1-c_2| = 1$.
 Note that polyominoes are \emph{not} required to be simply connected: arbitrary holes are permitted.
 A \emph{domino tiling} of $B$ is a perfect matching of the induced subgraph $G(B)$: a partition of $B$ into pairwise disjoint pairs of adjacent cells.
 Let $T(B)$ denote the number of domino tilings of $B$.
@@ -98,11 +101,12 @@ Consequently, $D(2000) = 34$.
 \paragraph{Trusted Computing Base and Specification Fidelity.}
 Exhaustive combinatorial exclusions of 32-cell polyominoes are vulnerable to subtle bugs: off-by-one bounding-box inequalities, overlooked holes or symmetry edge cases, integer overflow, or unsound pruning heuristics.
 By formalizing every mathematical theorem and every computational certificate inside Lean~4's kernel~\cite{Lean4}---without \code{native_decide} and without Mathlib---we eliminate external libraries and compiler trust.
-Crucially, in a zero-dependency formalization, \emph{specification fidelity} is itself part of the trusted computing base (TCB): a reader must be able to audit the exact definitions of connectivity, domino tilings, and the final theorem statement.
+Crucially, in a zero-dependency formalization, \emph{specification fidelity} is itself part of the trusted computing base (TCB): a reader must be able to audit the exact definitions of ordering, connectivity, domino tilings, and the final theorem statement.
 We therefore reproduce the verbatim Lean~4 definitions and reviewer entry point in Section~\ref{sec:spec} before presenting the mathematical proofs of Pillars~1--3 (Section~\ref{sec:pillars123}) and Pillar~4 (Section~\ref{sec:phaseD}).
 
 \section{Formal Specification and Verbatim Lean~4 Statement}\label{sec:spec}
 
+Cells are pairs $(r, c) \in \Z \times \Z$ with row index $r$ (\code{p.1}) and column index $c$ (\code{p.2}).
 Finite sets of cells $B \subset \Z^2$ are represented canonically as strictly increasing lists under lexicographic order \code{cellLt} on $\Z \times \Z$.
 Every finite subset $B \subset \Z^2$ has a unique strictly sorted list representation, so quantifying over strictly sorted lists is equivalent to quantifying over all finite subsets of $\Z^2$.
 Below are the verbatim core definitions from \code{lean/Domino32/Basic.lean}, \code{lean/Domino32/Connectivity.lean}, \code{lean/Domino32/Kotani.lean}, and the standalone reviewer entry point \code{lean/Statement.lean}:
@@ -111,9 +115,13 @@ Below are the verbatim core definitions from \code{lean/Domino32/Basic.lean}, \c
 \begin{verbatim}
 -- lean/Domino32/Basic.lean
 abbrev Cell := Int × Int
+def Cell.row (p : Cell) : Int := p.1
+def Cell.col (p : Cell) : Int := p.2
+def cellLt (p q : Cell) : Bool := p.row < q.row || (p.row == q.row && p.col < q.col)
+
 def adjacent (p q : Cell) : Bool :=
-  (p.1 == q.1 && (p.2 == q.2 + 1 || q.2 == p.2 + 1)) ||
-  (p.2 == q.2 && (p.1 == q.1 + 1 || q.1 == p.1 + 1))
+  (p.row == q.row && (p.col == q.col + 1 || q.col == p.col + 1)) ||
+  (p.col == q.col && (p.row == q.row + 1 || q.row == p.row + 1))
 
 def matchingEnum : (cells : List Cell) → List (List (Cell × Cell))
   | [] => [[]]
@@ -132,6 +140,10 @@ def BoardConnected (cells : List Cell) : Prop :=
     path.head? = some p ∧ path.getLast? = some q ∧
     (∀ x ∈ path, x ∈ cells) ∧ CellPath path
 
+-- lean/Domino32/Kotani.lean
+def kotaniMasks : List Nat := [31, 31, 12, 15, 15, 15, 31, 31]
+def kotaniCells : List Cell := boardOfMasks 0 kotaniMasks
+
 -- lean/Statement.lean
 def Achievable (n k : Nat) : Prop :=
   ∃ cells : List Cell,
@@ -147,9 +159,9 @@ theorem D_2000_eq_34 : IsMinDominoArea 2000 34
 \paragraph{Sanity checks on the specification.}
 Three properties confirm that this specification faithfully captures the mathematical problem:
 \begin{enumerate}
-  \item \emph{No double-counting of unoriented dominoes}: in \code{Domino32/Matching.lean}, we prove that for any strictly sorted list \code{cells}, \code{matchingEnum cells} has no duplicates and its elements are in exact bijection with \code{CanonicalMatching cells} (unoriented perfect matchings of $G(\mathrm{cells})$). For example, a $2 \times 2$ square has \code{TilingCount = 2}.
-  \item \emph{Holes are permitted}: \code{BoardConnected} requires only edge-paths inside \code{cells}, with no simple-connectivity restriction; for instance, a $4 \times 4$ hollow ring ($12$ cells surrounding a $2 \times 2$ hole) satisfies \code{BoardConnected} and has \code{TilingCount = 2}.
-  \item \emph{Exact minimality}: \code{IsMinDominoArea 2000 34} directly asserts both existence at $k = 34$ and non-existence for every $m < 34$, avoiding any \code{sInf} empty-set edge cases.
+  \item \emph{No double-counting of unoriented dominoes}: in \code{Domino32/Matching.lean}, we prove that for any strictly sorted list \code{cells}, \ttcode{matchingEnum cells} has no duplicates and its elements are in exact bijection with \ttcode{CanonicalMatching cells} (unoriented perfect matchings of $G(\mathrm{cells})$). For example, a $2 \times 2$ square has \ttcode{TilingCount = 2}.
+  \item \emph{Holes are permitted}: \code{BoardConnected} requires only edge-paths inside \code{cells}, with no simple-connectivity restriction; for instance, a $4 \times 4$ hollow ring ($12$ cells surrounding a $2 \times 2$ hole) satisfies \code{BoardConnected} and has \ttcode{TilingCount = 2}.
+  \item \emph{Exact minimality}: \ttcode{IsMinDominoArea 2000 34} directly asserts both existence at $k = 34$ and non-existence for every $m < 34$, avoiding any \code{sInf} empty-set edge cases.
 \end{enumerate}
 
 \section{Mathematical Proof of Pillars 1--3}\label{sec:pillars123}
@@ -183,11 +195,11 @@ By translation, reflection, and transposition invariance of $T(B)$ (\code{Domino
     }
   }
 \end{tikzpicture}
-\caption{Kotani's 34-cell connected polyomino $B_{\mathrm{Kotani}}$ (\code{Domino32.kotaniCells}, column masks $[31, 31, 12, 15, 15, 15, 31, 31]$ inside an $8 \times 5$ bounding box), admitting $T(B_{\mathrm{Kotani}}) = 2000$ domino tilings.}
+\caption{Kotani's 34-cell connected polyomino $B_{\mathrm{Kotani}}$ (\code{Domino32.kotaniCells}, 8-row bitmask list $[31, 31, 12, 15, 15, 15, 31, 31]$ across $5$ columns; drawn rotated $90^\circ$ counterclockwise so rows $0,\dots,7$ run left-to-right), admitting $T(B_{\mathrm{Kotani}}) = 2000$ domino tilings.}
 \label{fig:kotani}
 \end{figure}
 
-Kotani's 34-cell polyomino $B_{\mathrm{Kotani}}$ (Figure~\ref{fig:kotani}) is encoded in \code{Domino32.Kotani} by the 8-row bitmask list $[31, 31, 12, 15, 15, 15, 31, 31]$ (area $5+5+2+4+4+4+5+5 = 34$).
+Kotani's 34-cell polyomino $B_{\mathrm{Kotani}}$ (Figure~\ref{fig:kotani}) is encoded in \code{Domino32.Kotani} by the 8-row bitmask list $[31, 31, 12, 15, 15, 15, 31, 31]$ across $5$ columns (area $5+5+2+4+4+4+5+5 = 34$).
 We verify connectivity via an explicit spanning tree (\code{Domino32.Connectivity}), prove the soundness of profile dynamic programming (\code{profileDP_eq_tilingCount}), and evaluate \code{profileDP} in Lean's kernel to obtain $T(B_{\mathrm{Kotani}}) = 2000$ (\code{Domino32.kotani_witness}).
 
 \subsection{Pillar 2: Pure-\texorpdfstring{$\Q$}{Q} Kasteleyn and Schur-Monotonicity Bound (\texorpdfstring{$E \le 46$}{E <= 46})}
@@ -197,10 +209,10 @@ Every 32-cell board $B \subset \Z^2$ (connected or not, possibly with holes) wit
 \end{proposition}
 
 \begin{proof}[Proof outline]
-The formal proof in \code{Domino32.\{KasteleynCycle, Kasteleyn, MatrixDet, MatrixIneq, Pillar2Bound, Pillar2\}} proceeds strictly over $\Q$ (avoiding irrational square roots or floating-point arithmetic) in three steps:
+The formal proof across \code{Domino32.KasteleynCycle}, \code{Domino32.Kasteleyn}, \code{Domino32.MatrixDet}, \code{Domino32.MatrixIneq}, \code{Domino32.Pillar2Bound}, and \code{Domino32.Pillar2} proceeds strictly over $\Q$ (avoiding irrational square roots or floating-point arithmetic) in three steps:
 
 \paragraph{Step 1: Hole-safe Kasteleyn signing.}
-Color $\Z^2$ like a chessboard into black cells ($x+y$ even) and white cells ($x+y$ odd).
+Color $\Z^2$ like a chessboard into black cells ($r+c$ even) and white cells ($r+c$ odd).
 If the numbers of black and white cells in $B$ differ, then $T(B) = 0$.
 Otherwise $|B_{\mathrm{black}}| = |B_{\mathrm{white}}| = m$ (here $m=16$).
 Define the $m \times m$ bipartite Kasteleyn matrix $K(B)$ with entries $K_{u,w} = 0$ if $u,w$ are non-adjacent, and $K_{u,w} = (-1)^{k_B(e)}$ for an adjacent edge $e = \{u,w\}$, where the two-line signing rule (\code{kasteleynBit}) sets:
@@ -211,8 +223,13 @@ Define the $m \times m$ bipartite Kasteleyn matrix $K(B)$ with entries $K_{u,w} 
     \bigl|\{p \in B : p_2 = c \text{ and } p_1 \ge r\}\bigr| \bmod 2 & \text{if } e = \{(r,c),(r,c+1)\} \text{ is horizontal}.
   \end{cases}
 \]
-This board-dependent signing automatically handles arbitrary holes in $B$: by an exact discrete Stokes/Fubini identity (\code{kasteleyn_fubini}), for any even-length simple cycle $C$ in $G(B)$, the XOR of $k_B(e)$ along $C$ equals the parity of the number of cells of $B$ strictly enclosed by $C$ (\code{kasteleyn_cycle_parity}).
-Since any two perfect matchings differ by a disjoint union of alternating even cycles (each enclosing an even number of vertices of $B$), every matching contributes the \emph{same} sign to $\det K(B)$, giving (\code{kasteleyn_det_sq})
+This board-dependent signing automatically handles arbitrary holes in $B$: by an exact discrete Stokes/Fubini identity (\code{kasteleyn_fubini}), for any simple cycle $C$ of even length $|C|$ in $G(B)$, the XOR of $k_B(e)$ along $C$ equals
+\[
+  \Bigl(\bigl|\{p \in B : p \text{ lies strictly inside } C\}\bigr| + \tfrac{|C|}{2} - 1\Bigr) \bmod 2.
+\]
+Whenever $B \setminus C$ admits a perfect matching (in particular, for every alternating cycle in the symmetric difference of two domino tilings of $B$), every domino in $B \setminus C$ lies wholly inside or wholly outside $C$, so the number of cells of $B$ strictly enclosed by $C$ is even.
+Consequently, the XOR of $k_B(e)$ along $C$ reduces to $(\frac{|C|}{2} - 1) \bmod 2$ (\code{kasteleyn_cycle_parity}), which cancels the permutation sign $(-1)^{|C|/2 - 1}$ of the $|C|/2$-cycle.
+Every valid bipartite matching therefore contributes the \emph{same} sign to $\det K(B)$, giving (\code{kasteleyn_det_sq})
 \[
   (\det K(B))^2 = T(B)^2.
 \]
@@ -238,31 +255,40 @@ At each of these $15$ points, clearing denominators ($9^{32}$ or $24^{32}$) redu
 Since $T(B) \in \N$ and $T(B)^8 < 1895^8$, we conclude $T(B) \le 1894 < 2000$.
 \end{proof}
 
-\subsection{Pillar 3: Forced-Tail Iteration, 3-Row Bound, and 24-Box Reduction}
+\subsection{Pillar 3: Forced-Tail Iteration, Width-3 Strip Bound, and 24-Box Reduction}
 
 \paragraph{Eliminating $|B| < 32$ via forced-tail iteration (\code{Domino32.TailIteration}).}
-If $|B|$ is odd, $T(B) = 0 \neq 2000$.
-If $B$ is a connected board of even area $|B| < 32$, let $p = (r_{\min}, c) \in B$ be its lexicographically smallest cell.
+If $|B|$ is odd, $T(B) = 0 \neq 2000$; if $|B| = 0$, $T(\emptyset) = 1 \neq 2000$.
+If $B$ is a non-empty connected board of even area $0 < |B| < 32$, let $p = (r_{\min}, c) \in B$ be its lexicographically smallest cell under \code{cellLt}.
 Define the 2-cell extension
 \[
   B' := B \cup \{(r_{\min}-2, c),\; (r_{\min}-1, c)\} \qquad (\text{\code{verticalTail}}).
 \]
 Since no cell of $B$ has row $< r_{\min}$, both added cells are disjoint from $B$, $B'$ remains connected with $|B'| = |B| + 2$, and the unique neighbor of $(r_{\min}-2, c)$ in $G(B')$ is $(r_{\min}-1, c)$.
 Hence every domino tiling of $B'$ must pair $(r_{\min}-2, c)$ with $(r_{\min}-1, c)$, giving $T(B') = T(B)$.
-Iterating $(32 - |B|)/2$ times reduces every even connected board of area $< 32$ directly to a 32-cell connected board with the exact same tiling count (\code{no_below_34_of_no_32}).
+Iterating $(32 - |B|)/2$ times reduces every non-empty even connected board of area $< 32$ directly to a 32-cell connected board with the exact same tiling count (\code{no_below_34_of_no_32}).
 
-\paragraph{Eliminating short side $a \le 3$ (\code{Domino32.ThreeRow}).}
+\paragraph{Eliminating short side $\le 3$ (\code{Domino32.ThreeRow}).}
+By transposition invariance, any board with short side $\le 3$ maps into a width-3 strip \code{InStrip} where every cell $(r,c) \in B$ satisfies $0 \le c < 3$.
+
 \begin{proposition}[\code{Domino32.three_row_fibonacci}]
-If a board $B \subset \Z^2$ of area $2n$ is contained in a 3-row strip ($a \le 3$), then $T(B) \le F_{n+1}$, where $F_0 = 0, F_1 = 1, F_{k+2} = F_{k+1} + F_k$.
+If a board $B \subset \Z^2$ of area $2n$ satisfies $0 \le c < 3$ for all $(r,c) \in B$, then $T(B) \le F_{n+1}$, where $F_0 = 0, F_1 = 1, F_{k+2} = F_{k+1} + F_k$.
 \end{proposition}
 
 \begin{proof}[Proof outline]
 By strong induction on $n$: for $n = 0$, $T(\emptyset) = 1 = F_1$.
-For $n \ge 1$, let $p$ be the lexicographically smallest cell of $B$ (leftmost column, lowest row).
-Since the strip has height at most $3$, $p$ has at most two neighbors in $B$ (up or right).
-Pairing $p$ with its unique horizontal neighbor leaves $2(n-1)$ cells; pairing $p$ vertically either leaves $2(n-1)$ cells directly or, when $p$ is at the bottom of a full 3-cell column, forces a second domino at the third cell of that column, leaving $2(n-2)$ cells.
-Summing the branches yields $T(B) \le F_n + F_{n-1} = F_{n+1}$.
-For $|B| = 32$ ($n=16$), this gives $T(B) \le F_{17} = 1597 < 2000$ (\code{short_side_le_3_32_ne_2000}).
+For $n \ge 1$, let $p = (r, c) \in B$ be the lexicographically smallest cell under \code{cellLt} (topmost occupied row $r$, leftmost occupied column $c \in \{0,1,2\}$).
+Since no cell of $B$ lies above row $r$ or to the left of $c$ in row $r$, the only possible neighbors of $p$ in $B$ are its right neighbor $p_R = (r, c+1)$ and its bottom neighbor $p_D = (r+1, c)$.
+\begin{itemize}
+  \item If $p$ has at most one neighbor in $B$, covering $p$ leaves a single subboard of $2(n-1)$ cells, so $T(B) \le F_n \le F_{n+1}$.
+  \item If both $p_R \in B$ and $p_D \in B$, then row $r$ contains either $2$ or $3$ cells:
+  \begin{enumerate}
+    \item \emph{Two-cell top row} (the remaining column of row $r$ is absent from $B$): pairing $p$ horizontally with $p_R$ leaves $2(n-1)$ cells ($\le F_n$ tilings). Pairing $p$ vertically with $p_D$ leaves $p_R$ with no remaining neighbor in row $r$ (and no cell above row $r$), forcing $p_R$ to pair downward with $(r+1, c+1)$ and leaving $2(n-2)$ cells ($\le F_{n-1}$ tilings).
+    \item \emph{Full three-cell top row} ($c = 0$ and $(r,0), (r,1), (r,2) \in B$): pairing $p$ vertically with $p_D$ leaves $2(n-1)$ cells ($\le F_n$ tilings). Pairing $p$ horizontally with $(r,1)$ leaves $(r,2)$ with no remaining neighbor in row $r$, forcing $(r,2)$ to pair downward with $(r+1,2)$ and leaving $2(n-2)$ cells ($\le F_{n-1}$ tilings).
+  \end{enumerate}
+  In both cases, summing the two branches gives $T(B) \le F_n + F_{n-1} = F_{n+1}$.
+\end{itemize}
+For $|B| = 32$ ($n = 16$), this yields $T(B) \le F_{17} = 1597 < 2000$ (\code{short_side_le_3_32_ne_2000}).
 \end{proof}
 
 \paragraph{Run-excess identity and the 24-box reduction (\code{Domino32.Pillar3}, \code{Pillar3Reduction}).}
@@ -342,12 +368,12 @@ In \code{PhaseDSwar.BridgeCompute} ($\approx 140$ lines), we prove that \code{Ph
 
 \section{Verification Statistics and Trusted Computing Base}
 
-All 24 boxes were generated by \code{tools/gen_box.cpp} and verified in Lean~4.20.0 on a 16-core Linux container (55\,GiB RAM) using \code{lean -j1 -s 65536} per shard with 16 parallel workers via \code{tools/run_box.py}.
+All 24 boxes were generated by \code{tools/gen_box.cpp} and verified in Lean~4.20.0 on a 16-core Linux container (55\,GiB RAM) using \ttcode{lean -j1 -s 65536} per shard with 16 parallel workers via \code{tools/run_box.py}.
 Table~\ref{tab:all24} reports the exact per-box certificate sizes and timings.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete Lean~4.20.0 pure-kernel verification statistics for all 24 bounding boxes (16 cores). Every box compiled with 0 errors, 0 warnings, and axioms \code{[propext, Classical.choice, Quot.sound]}.}
+\caption{Complete Lean~4.20.0 pure-kernel verification statistics for all 24 bounding boxes (16 cores). Every box compiled with 0 errors, 0 warnings, and axioms \ttcode{[propext, Classical.choice, Quot.sound]}.}
 \label{tab:all24}
 \footnotesize
 \setlength{\tabcolsep}{5.5pt}
@@ -388,7 +414,7 @@ $8 \times 9$ & 24,590 & 2,043 & 1,073 & 20,663 & 977.89 & 9,387.33 \\
 Total wall-clock time across all 24 boxes was $10{,}531.22\,\mathrm{s}$ ($\approx 2.93$ hours) and total CPU time was $113{,}789.61\,\mathrm{s}$ ($31.61$ core-hours, $10.8\times$ average parallel speedup).
 
 \paragraph{Axiom audit.}
-Running \texttt{\small\#print axioms} in Lean~4.20.0 on the reviewer entry point \code{Statement} produces verbatim:
+Running \ttcode{\#print axioms} in Lean~4.20.0 on the reviewer entry point \code{Statement} produces verbatim:
 {\footnotesize
 \begin{verbatim}
 'Statement.D_2000_eq_34' depends on axioms: [propext, Classical.choice, Quot.sound]
