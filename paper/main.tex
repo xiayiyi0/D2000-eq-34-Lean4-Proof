@@ -95,8 +95,9 @@ Our proof decomposes into four formally connected pillars:
   \item \textbf{Pillar 1 (34-cell witness, \texttt{Domino32.Kotani}, \texttt{Domino32.Witness}).}
   Kotani's 34-cell polyomino is encoded as the 8-row bitmask list
   \[
-    [31, 31, 12, 15, 15, 15, 31, 31] \quad (\text{binary: } \texttt{11111, 11111, 01100, 01111, 01111, 01111, 11111, 11111})
+    [31, 31, 12, 15, 15, 15, 31, 31],
   \]
+  i.e.\ binary rows \texttt{11111, 11111, 01100, 01111, 01111, 01111, 11111, 11111},
   fitting inside an $8 \times 5$ rectangle.
   We prove via an explicit spanning tree that it is connected (\texttt{BoardConnected}), verify its cardinality is $34$, and prove $T(B_{\mathrm{Kotani}}) = 2000$ by proving the soundness of profile dynamic programming (\texttt{profileDP\_eq\_tilingCount}) and evaluating it in the kernel (\texttt{Domino32.kotani\_witness}).
 
@@ -167,7 +168,7 @@ This caps all \texttt{vecFwdCol} nesting at depth $\le 1$ and reduced the entire
 \subsection{Zero-Recompute Isomorphism Bridge}
 
 To decouple the 3-hour multi-core box certification from Phase~C refactoring, all 24 boxes were certified against the standalone, zero-dependency numeric checker \texttt{PhaseDCompute} and aggregated into \texttt{All24Numeric.olean}.
-Once Phase~C (\texttt{Domino32}) was complete, we proved in \texttt{PhaseDSwar.BridgeCompute.lean} ($\approx 140$ lines) that \texttt{PhaseDSwar.suffixCount} and \texttt{PhaseDCompute.suffixCount} agree on all $m < 2^a$, and that \texttt{PhaseDSwar.ValidRest} implies \texttt{PhaseDCompute.ValidRest}.
+Once Phase~C (\texttt{Domino32}) was complete, we proved in \texttt{PhaseDSwar.BridgeCompute} ($\approx 140$ lines) that \texttt{PhaseDSwar.suffixCount} and \texttt{PhaseDCompute.suffixCount} agree on all $m < 2^a$, and that \texttt{PhaseDSwar.ValidRest} implies \texttt{PhaseDCompute.ValidRest}.
 This immediately transfers all 24 verified root theorems to \texttt{PhaseDSwar.ValidSearchState} in seconds, without recomputing a single box.
 
 \section{Verification Statistics and Trusted Computing Base}
@@ -218,13 +219,14 @@ Total wall-clock time across all 24 boxes was $10{,}531.22\,\mathrm{s}$ ($\appro
 
 \paragraph{Axiom audit.}
 Running \texttt{\#print axioms} in Lean~4.20.0 on the final unconditional closure module \texttt{PhaseDSwar.All24} produces verbatim:
+{\footnotesize
 \begin{verbatim}
 'PhaseDSwar.All24.hPillar4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhaseDSwar.All24.no32' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhaseDSwar.All24.no_below_34' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Domino32.kotani_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhaseDSwar.All24.D_2000_eq_34' depends on axioms: [propext, Classical.choice, Quot.sound]
-\end{verbatim}
+\end{verbatim}}
 In addition, \texttt{Domino32.PhaseCStrictAudit} programmatically inspects all $2{,}239$ public and private theorems in the \texttt{Domino32} namespace and confirms $0$ forbidden axiom dependencies.
 
 \paragraph{Reproducibility.}
