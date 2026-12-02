@@ -1,6 +1,13 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{geometry}
@@ -39,7 +46,7 @@
 
 \title{\textbf{An Unconditional Lean~4 Proof that $D(2000) = 34$}}
 \author{%
-  xiayiyi\thanks{Code and machine-checked certificates: \url{https://github.com/xiayiyi0/D2000-eq-34-Lean4-Proof}}
+  xiayiyi\thanks{Code, machine-checked certificates, and verification receipts: \url{https://github.com/xiayiyi0/D2000-eq-34-Lean4-Proof}}
 }
 \date{December 2026}
 
@@ -49,34 +56,37 @@
 \begin{abstract}
 For a positive integer $n$, let $D(n)$ denote the minimum number of unit squares in a connected polyomino admitting exactly $n$ domino tilings.
 In May 2000, Erich Friedman's \emph{Math Magic} column posed the question of determining $D(2000)$.
-Constructions by Yoshiyuki Kotani and T.~Arimatsu established the upper bound $D(2000) \le 34$, while elementary growth-rate arguments gave $D(2000) \ge 30$, leaving the exact value open.
+Constructions by Yoshiyuki Kotani and T.~Arimatsu established the upper bound $D(2000) \le 34$, while growth-rate arguments by Trevor Green and others gave $D(2000) \ge 30$, leaving the exact value open.
 We prove unconditionally that $D(2000) = 34$, and formalize the entire proof from first principles in Lean~4.20.0 with zero external library dependencies (no Mathlib), zero \code{sorry}/\code{admit}, zero \code{native_decide}, and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}.
 
 The proof combines four formally verified pillars:
 (1) Kotani's 34-cell connected polyomino with exactly $2000$ domino tilings;
-(2) a Kasteleyn--determinant and Schur-monotonicity bound ruling out all 32-cell connected polyominoes with at most $46$ internal grid edges;
-(3) a combinatorial bounding-box and short-side reduction eliminating all boards with fewer than $32$ cells, all 32-cell boards of width or height at most $3$, and all 32-cell boards outside $24$ explicit bounding boxes $(a,b)$ satisfying $4 \le a \le b$ and $a+b \le 17$;
+(2) a pure-$\Q$ Kasteleyn--determinant and Schur-monotonicity bound proving $T(B) \le 1894 < 2000$ for every 32-cell board with at most $46$ internal edges;
+(3) a combinatorial reduction using forced-tail iteration (reducing $|B| < 32$ directly to $|B| = 32$), a 3-row Fibonacci bound ($T(B) \le F_{17} = 1597$), and the run-excess identity $128 - 2E(B) = 2(a+b+\sigma)$ to restrict remaining 32-cell boards to $24$ explicit bounding boxes $(a,b)$ with $4 \le a \le b$ and $a+b \le 17$;
 and (4) an exact, symmetry-free, saturation-free broken-profile dynamic-programming certificate exhaustively ruling out all $24$ remaining boxes via $916{,}134$ search nodes and $902{,}805$ exact upper-bound table steps ($1{,}818{,}939$ pure-kernel \code{decide} steps in total).
 \end{abstract}
 
 \section{Introduction}
 
 A \emph{polyomino} (or \emph{board}) is a finite set $B \subset \Z^2$ of unit squares that is edge-connected in the integer grid graph $G(\Z^2)$, where two cells $(x_1,y_1), (x_2,y_2) \in \Z^2$ are adjacent iff $|x_1-x_2| + |y_1-y_2| = 1$.
+Note that polyominoes are \emph{not} required to be simply connected: arbitrary holes are permitted.
 A \emph{domino tiling} of $B$ is a perfect matching of the induced subgraph $G(B)$: a partition of $B$ into pairwise disjoint pairs of adjacent cells.
 Let $T(B)$ denote the number of domino tilings of $B$.
 Clearly $T(B) = 0$ whenever $|B|$ is odd.
 
-In May 2000, Erich Friedman's \emph{Math Magic} column~\cite{Friedman2000} introduced the function
+Since the foundational work of Temperley--Fisher~\cite{TemperleyFisher1961} and Kasteleyn~\cite{Kasteleyn1961,Kasteleyn1967} on dimer coverings of planar lattices (see~\cite{Kenyon2009} for a modern survey), domino tilings have served as a rich meeting ground for combinatorics, linear algebra, and statistical mechanics.
+In May 2000, Erich Friedman's \emph{Math Magic} column~\cite{Friedman2000} introduced the inverse extremal function
 \[
   D(n) := \min\{\,|B| : B \subset \Z^2 \text{ is a connected polyomino with } T(B) = n\,\}
 \]
-and specifically asked: \emph{What is $D(2000)$?}
-Yoshiyuki Kotani and T.~Arimatsu constructed 34-cell connected polyominoes with exactly $2000$ domino tilings, establishing $D(2000) \le 34$, while earlier lower bounds gave $D(2000) \ge 30$~\cite{Friedman2000}.
-The decisive remaining question was whether any connected 32-cell polyomino achieves $T(B) = 2000$ (together with ruling out all even $|B| \le 30$).
+and specifically posed the challenge: \emph{What is $D(2000)$?}
+Yoshiyuki Kotani and T.~Arimatsu independently constructed 34-cell connected polyominoes with $T(B) = 2000$, establishing $D(2000) \le 34$.
+On the lower-bound side, Trevor Green and contributors to~\cite{Friedman2000} established $D(2000) \ge 30$ via maximum-tiling growth bounds for small polyominoes (in particular, bounding the maximum tiling count of 28-cell boards below $2000$).
+The exact value of $D(2000)$ remained open, hinging on whether any connected polyomino of area $30$ or $32$ can realize $T(B) = 2000$.
 
 In this paper, we settle the problem unconditionally and provide a complete, independently checkable formal proof in Lean~4.20.0.
 
-\begin{theorem}[Main Theorem, \code{PhaseDSwar.All24.D_2000_eq_34}]\label{thm:main}
+\begin{theorem}[Main Theorem, \code{Statement.D_2000_eq_34}]\label{thm:main}
 \leavevmode
 \begin{enumerate}
   \item There exists a connected polyomino $B_{\mathrm{Kotani}} \subset \Z^2$ with $|B_{\mathrm{Kotani}}| = 34$ and $T(B_{\mathrm{Kotani}}) = 2000$.
@@ -85,20 +95,73 @@ In this paper, we settle the problem unconditionally and provide a complete, ind
 Consequently, $D(2000) = 34$.
 \end{theorem}
 
-\paragraph{Why formal verification matters here.}
-Exhaustive combinatorial exclusions of 32-cell polyominoes are notoriously vulnerable to subtle bugs: off-by-one bounding-box inequalities, missing disconnected-component or symmetry edge cases, integer overflow, or unverified pruning heuristics in C++ search code.
-By formalizing \emph{every} component of the proof---from the definition of grid matchings and Kasteleyn's theorem through the bounding-box reduction down to the exact column-by-column DP certificate checker---inside Lean~4's kernel, we reduce the entire trusted computing base (TCB) to the Lean~4.20.0 type-checker and the three standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
-In particular, we do \emph{not} use \code{native_decide} (which would trust the Lean compiler and runtime) nor any external library such as Mathlib.
+\paragraph{Trusted Computing Base and Specification Fidelity.}
+Exhaustive combinatorial exclusions of 32-cell polyominoes are vulnerable to subtle bugs: off-by-one bounding-box inequalities, overlooked holes or symmetry edge cases, integer overflow, or unsound pruning heuristics.
+By formalizing every mathematical theorem and every computational certificate inside Lean~4's kernel~\cite{Lean4}---without \code{native_decide} and without Mathlib---we eliminate external libraries and compiler trust.
+Crucially, in a zero-dependency formalization, \emph{specification fidelity} is itself part of the trusted computing base (TCB): a reader must be able to audit the exact definitions of connectivity, domino tilings, and the final theorem statement.
+We therefore reproduce the verbatim Lean~4 definitions and reviewer entry point in Section~\ref{sec:spec} before presenting the mathematical proofs of Pillars~1--3 (Section~\ref{sec:pillars123}) and Pillar~4 (Section~\ref{sec:phaseD}).
 
-\section{Overview of the Four-Pillar Proof Architecture}
+\section{Formal Specification and Verbatim Lean~4 Statement}\label{sec:spec}
 
-Let $B \subset \Z^2$ be a finite set of cells, canonically represented in Lean as a strictly sorted list of pairs $(x,y) \in \Z^2$ under lexicographic order \code{cellLt}.
-Let $E(B)$ denote the number of unordered internal grid edges of $G(B)$, and let $(a,b)$ with $a \le b$ be the dimensions of the minimal axis-aligned bounding box of $B$ (normalized by translation and reflection/transposition invariance of $T(B)$).
+Finite sets of cells $B \subset \Z^2$ are represented canonically as strictly increasing lists under lexicographic order \code{cellLt} on $\Z \times \Z$.
+Every finite subset $B \subset \Z^2$ has a unique strictly sorted list representation, so quantifying over strictly sorted lists is equivalent to quantifying over all finite subsets of $\Z^2$.
+Below are the verbatim core definitions from \code{lean/Domino32/Basic.lean}, \code{lean/Domino32/Connectivity.lean}, \code{lean/Domino32/Kotani.lean}, and the standalone reviewer entry point \code{lean/Statement.lean}:
+
+{\footnotesize
+\begin{verbatim}
+-- lean/Domino32/Basic.lean
+abbrev Cell := Int × Int
+def adjacent (p q : Cell) : Bool :=
+  (p.1 == q.1 && (p.2 == q.2 + 1 || q.2 == p.2 + 1)) ||
+  (p.2 == q.2 && (p.1 == q.1 + 1 || q.1 == p.1 + 1))
+
+def matchingEnum : (cells : List Cell) → List (List (Cell × Cell))
+  | [] => [[]]
+  | p :: rest => (rest.filter (fun q => adjacent p q)).flatMap (fun q =>
+      (matchingEnum (rest.erase q)).map (fun m => (p, q) :: m))
+
+def TilingCount (cells : List Cell) : Nat := (matchingEnum cells).length
+
+-- lean/Domino32/Connectivity.lean
+def CellPath : List Cell → Prop
+  | [] => True | [_] => True
+  | p :: q :: rest => adjacent p q = true ∧ CellPath (q :: rest)
+
+def BoardConnected (cells : List Cell) : Prop :=
+  ∀ p ∈ cells, ∀ q ∈ cells, ∃ path : List Cell,
+    path.head? = some p ∧ path.getLast? = some q ∧
+    (∀ x ∈ path, x ∈ cells) ∧ CellPath path
+
+-- lean/Statement.lean
+def Achievable (n k : Nat) : Prop :=
+  ∃ cells : List Cell,
+    List.Pairwise (fun a b => cellLt a b = true) cells ∧
+    BoardConnected cells ∧ cells.length = k ∧ TilingCount cells = n
+
+def IsMinDominoArea (n k : Nat) : Prop :=
+  Achievable n k ∧ ∀ m < k, ¬ Achievable n m
+
+theorem D_2000_eq_34 : IsMinDominoArea 2000 34
+\end{verbatim}}
+
+\paragraph{Sanity checks on the specification.}
+Three properties confirm that this specification faithfully captures the mathematical problem:
+\begin{enumerate}
+  \item \emph{No double-counting of unoriented dominoes}: in \code{Domino32/Matching.lean}, we prove that for any strictly sorted list \code{cells}, \code{matchingEnum cells} has no duplicates and its elements are in exact bijection with \code{CanonicalMatching cells} (unoriented perfect matchings of $G(\mathrm{cells})$). For example, a $2 \times 2$ square has \code{TilingCount = 2}.
+  \item \emph{Holes are permitted}: \code{BoardConnected} requires only edge-paths inside \code{cells}, with no simple-connectivity restriction; for instance, a $4 \times 4$ hollow ring ($12$ cells surrounding a $2 \times 2$ hole) satisfies \code{BoardConnected} and has \code{TilingCount = 2}.
+  \item \emph{Exact minimality}: \code{IsMinDominoArea 2000 34} directly asserts both existence at $k = 34$ and non-existence for every $m < 34$, avoiding any \code{sInf} empty-set edge cases.
+\end{enumerate}
+
+\section{Mathematical Proof of Pillars 1--3}\label{sec:pillars123}
+
+Let $B \subset \Z^2$ be a finite connected board with $|B|$ cells and $E(B)$ unordered internal grid edges.
+By translation, reflection, and transposition invariance of $T(B)$ (\code{Domino32.Invariance}), we may assume $B$ lies in its minimal axis-aligned bounding box $[0, a-1] \times [0, b-1]$ with $1 \le a \le b$.
+
+\subsection{Pillar 1: Kotani's 34-Cell Witness}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.52]
-  % Rows 0..7 corresponding to masks [31, 31, 12, 15, 15, 15, 31, 31]
+\begin{tikzpicture}[scale=0.50]
   \foreach \r/\cols in {
     0/{0,1,2,3,4},
     1/{0,1,2,3,4},
@@ -120,62 +183,133 @@ Let $E(B)$ denote the number of unordered internal grid edges of $G(B)$, and let
     }
   }
 \end{tikzpicture}
-\caption{Kotani's 34-cell connected polyomino $B_{\mathrm{Kotani}}$ (\code{Domino32.kotaniCells}, column masks $[31, 31, 12, 15, 15, 15, 31, 31]$ inside an $8 \times 5$ bounding box), which has $T(B_{\mathrm{Kotani}}) = 2000$ domino tilings.}
+\caption{Kotani's 34-cell connected polyomino $B_{\mathrm{Kotani}}$ (\code{Domino32.kotaniCells}, column masks $[31, 31, 12, 15, 15, 15, 31, 31]$ inside an $8 \times 5$ bounding box), admitting $T(B_{\mathrm{Kotani}}) = 2000$ domino tilings.}
 \label{fig:kotani}
 \end{figure}
 
-Our proof decomposes into four formally connected pillars:
+Kotani's 34-cell polyomino $B_{\mathrm{Kotani}}$ (Figure~\ref{fig:kotani}) is encoded in \code{Domino32.Kotani} by the 8-row bitmask list $[31, 31, 12, 15, 15, 15, 31, 31]$ (area $5+5+2+4+4+4+5+5 = 34$).
+We verify connectivity via an explicit spanning tree (\code{Domino32.Connectivity}), prove the soundness of profile dynamic programming (\code{profileDP_eq_tilingCount}), and evaluate \code{profileDP} in Lean's kernel to obtain $T(B_{\mathrm{Kotani}}) = 2000$ (\code{Domino32.kotani_witness}).
 
-\begin{enumerate}
-  \item \textbf{Pillar 1 (34-cell witness, \code{Domino32.Kotani}, \code{Domino32.Witness}).}
-  Kotani's 34-cell polyomino (Figure~\ref{fig:kotani}) is encoded as the 8-column bitmask list $[31, 31, 12, 15, 15, 15, 31, 31]$ inside an $8 \times 5$ rectangle.
-  We prove via an explicit spanning tree that it is connected (\code{BoardConnected}), verify its cardinality is $34$, and prove $T(B_{\mathrm{Kotani}}) = 2000$ by proving the soundness of profile dynamic programming (\code{profileDP_eq_tilingCount}) and evaluating it in the kernel (\code{Domino32.kotani_witness}).
+\subsection{Pillar 2: Pure-\texorpdfstring{$\Q$}{Q} Kasteleyn and Schur-Monotonicity Bound (\texorpdfstring{$E \le 46$}{E <= 46})}
 
-  \item \textbf{Pillar 2 (Low-edge Kasteleyn bound $E \le 46$, \code{Domino32.Pillar2}).}
-  Using a self-contained formalization of rational arithmetic (\code{Domino32.Q}), matrix determinants and Schur complements (\code{Domino32.Matrix}, \code{Domino32.MatrixDet}, \code{Domino32.MatrixIneq}), and Kasteleyn's Pfaffian/determinant identity for planar bipartite grid graphs~\cite{Kasteleyn1961} (\code{Domino32.KasteleynCycle}, \code{Domino32.Kasteleyn}), we establish a sharp upper bound on $T(B)$ in terms of $|B|$ and $E(B)$.
-  For any connected 32-cell board with $E(B) \le 46$, this bound yields $T(B) < 2000$, hence $T(B) \neq 2000$ (\code{Domino32.pillar2_low_edge_ne_2000}).
+\begin{proposition}[\code{Domino32.pillar2_low_edge_bound}]\label{prop:pillar2}
+Every 32-cell board $B \subset \Z^2$ (connected or not, possibly with holes) with $E(B) \le 46$ satisfies $T(B) \le 1894 < 2000$.
+\end{proposition}
 
-  \item \textbf{Pillar 3 (Small-board, short-side, and 24-box reduction, \code{Domino32.Pillar3Reduction}).}
-  First, every board with $|B| < 32$ satisfies $T(B) < 2000$ (using the same determinant/edge-count bounds, and parity for odd $|B|$).
-  Second, any connected 32-cell board with short side $a \le 3$ has $T(B) \neq 2000$ via an exact 3-row transfer/Fibonacci analysis (\code{Domino32.ThreeRow}, \code{Domino32.short_side_le_3_32_ne_2000}).
-  Third, for $a \ge 4$ and $E(B) \ge 47$, a double-counting inequality on column vertical runs and horizontal transitions (Section~\ref{sec:phaseD}) forces $a + b \le 17$.
-  Since $4 \le a \le b$, $ab \ge 32$, and $a + b \le 17$, up to transposition there are exactly $24$ admissible bounding-box pairs $(a,b)$ (\code{Domino32.boxDimensions24}):
-  \begin{align*}
-    &(4,8),\ (4,9),\ (4,10),\ (4,11),\ (4,12),\ (4,13), \\
-    &(5,7),\ (5,8),\ (5,9),\ (5,10),\ (5,11),\ (5,12), \\
-    &(6,6),\ (6,7),\ (6,8),\ (6,9),\ (6,10),\ (6,11), \\
-    &(7,7),\ (7,8),\ (7,9),\ (7,10),\ (8,8),\ (8,9).
-  \end{align*}
-  Combining Pillars~1--3 gives the conditional reduction theorems \code{Domino32.no32_of_pillar4} and \code{Domino32.no_below_34_of_pillar4}.
+\begin{proof}[Proof outline]
+The formal proof in \code{Domino32.\{KasteleynCycle, Kasteleyn, MatrixDet, MatrixIneq, Pillar2Bound, Pillar2\}} proceeds strictly over $\Q$ (avoiding irrational square roots or floating-point arithmetic) in three steps:
 
-  \item \textbf{Pillar 4 (Exact kernel-checked 24-box elimination, \code{PhaseDSwar.All24}).}
-  For each of the $24$ boxes $(a,b)$, we certify that no connected 32-cell board in true bounding box $a \times b$ with $E(B) \ge 47$ has $T(B) = 2000$.
-  Together with Pillar~2 ($E \le 46$), this discharges the hypothesis \code{hPillar4} and closes Theorem~\ref{thm:main}.
-\end{enumerate}
+\paragraph{Step 1: Hole-safe Kasteleyn signing.}
+Color $\Z^2$ like a chessboard into black cells ($x+y$ even) and white cells ($x+y$ odd).
+If the numbers of black and white cells in $B$ differ, then $T(B) = 0$.
+Otherwise $|B_{\mathrm{black}}| = |B_{\mathrm{white}}| = m$ (here $m=16$).
+Define the $m \times m$ bipartite Kasteleyn matrix $K(B)$ with entries $K_{u,w} = 0$ if $u,w$ are non-adjacent, and $K_{u,w} = (-1)^{k_B(e)}$ for an adjacent edge $e = \{u,w\}$, where the two-line signing rule (\code{kasteleynBit}) sets:
+\[
+  k_B(e) :=
+  \begin{cases}
+    0 & \text{if } e \text{ is vertical}, \\
+    \bigl|\{p \in B : p_2 = c \text{ and } p_1 \ge r\}\bigr| \bmod 2 & \text{if } e = \{(r,c),(r,c+1)\} \text{ is horizontal}.
+  \end{cases}
+\]
+This board-dependent signing automatically handles arbitrary holes in $B$: by an exact discrete Stokes/Fubini identity (\code{kasteleyn_fubini}), for any even-length simple cycle $C$ in $G(B)$, the XOR of $k_B(e)$ along $C$ equals the parity of the number of cells of $B$ strictly enclosed by $C$ (\code{kasteleyn_cycle_parity}).
+Since any two perfect matchings differ by a disjoint union of alternating even cycles (each enclosing an even number of vertices of $B$), every matching contributes the \emph{same} sign to $\det K(B)$, giving (\code{kasteleyn_det_sq})
+\[
+  (\det K(B))^2 = T(B)^2.
+\]
 
-\section{Exact Broken-Profile DP Certificates for the 24 Boxes}\label{sec:phaseD}
+\paragraph{Step 2: Pure-$\Q$ Schur-complement / AM-GM determinant bound.}
+Let $d_v \in \{1,2,3,4\}$ be the degree of $v \in B$ in $G(B)$ (if any vertex has $d_v = 0$, $T(B) = 0$), and let $n_d := |\{v \in B : d_v = d\}|$.
+Applying our formalized positive-definite Schur-monotonicity inequality (\code{MatrixIneq}) to the symmetric Gram matrix $K(B)^\top K(B)$ (and $K(B) K(B)^\top$), combined with weighted AM-GM over $\Q$, yields an eighth-power inequality relating $T(B)^8$ to the degree sequence $(n_1, n_2, n_3, n_4)$:
+\[
+  32^{32}\, T(B)^8 \le 2^{2n_2}\, 3^{2n_3}\, 4^{2n_4}\, \bigl(32 - X(n_3, n_4)\bigr)^{32},
+\]
+where the degree-correction defect $X(n_3, n_4) \in \Q$ (\code{pillar2X}) is
+\[
+  X(n_3, n_4) := \max\!\left(\frac{2(n_3 + n_4)}{9},\; \frac{5n_3 + 6n_4}{24}\right).
+\]
 
-A central engineering lesson of this project is that, inside Lean~4's call-by-name kernel~\cite{Lean4}, \emph{simpler exact mathematics beats intricate bit-level optimizations}.
-Specifically, we deliberately avoid SWAR bit-packing, saturated capping $\min(\cdot, 2000)$ inside intermediate DP vectors, and $V_4/D_4$ dihedral symmetry breaking.
-Instead, we adopt an \textbf{exact, symmetry-free, plain-\code{Nat}} certificate architecture.
+\paragraph{Step 3: Monotonicity reduction to 15 rational checks.}
+In \code{Domino32.Pillar2Bound}, we prove that the right-hand side $F_8(n_2, n_3, n_4)$ is maximized under $n_1 + n_2 + n_3 + n_4 = 32$ and $n_1 + 2n_2 + 3n_3 + 4n_4 = 2E \le 92$ by first saturating $2E = 92$ (\code{pillar2_reduce_to_92}) and then eliminating degree-$1$ vertices to $n_1 = 0$ (\code{pillar2_reduce_n1_zero}).
+This leaves only the $15$ integer degree sequences
+\[
+  (n_2, n_3, n_4) = (k+4,\; 28-2k,\; k), \qquad k \in \{0, 1, \dots, 14\}.
+\]
+At each of these $15$ points, clearing denominators ($9^{32}$ or $24^{32}$) reduces $F_8(n_2, n_3, n_4) < 32^{32} \cdot 1895^8$ to a pure-kernel natural-number inequality (\code{pillar2CheckPoint}), verified by \code{decide}.
+Since $T(B) \in \N$ and $T(B)^8 < 1895^8$, we conclude $T(B) \le 1894 < 2000$.
+\end{proof}
+
+\subsection{Pillar 3: Forced-Tail Iteration, 3-Row Bound, and 24-Box Reduction}
+
+\paragraph{Eliminating $|B| < 32$ via forced-tail iteration (\code{Domino32.TailIteration}).}
+If $|B|$ is odd, $T(B) = 0 \neq 2000$.
+If $B$ is a connected board of even area $|B| < 32$, let $p = (r_{\min}, c) \in B$ be its lexicographically smallest cell.
+Define the 2-cell extension
+\[
+  B' := B \cup \{(r_{\min}-2, c),\; (r_{\min}-1, c)\} \qquad (\text{\code{verticalTail}}).
+\]
+Since no cell of $B$ has row $< r_{\min}$, both added cells are disjoint from $B$, $B'$ remains connected with $|B'| = |B| + 2$, and the unique neighbor of $(r_{\min}-2, c)$ in $G(B')$ is $(r_{\min}-1, c)$.
+Hence every domino tiling of $B'$ must pair $(r_{\min}-2, c)$ with $(r_{\min}-1, c)$, giving $T(B') = T(B)$.
+Iterating $(32 - |B|)/2$ times reduces every even connected board of area $< 32$ directly to a 32-cell connected board with the exact same tiling count (\code{no_below_34_of_no_32}).
+
+\paragraph{Eliminating short side $a \le 3$ (\code{Domino32.ThreeRow}).}
+\begin{proposition}[\code{Domino32.three_row_fibonacci}]
+If a board $B \subset \Z^2$ of area $2n$ is contained in a 3-row strip ($a \le 3$), then $T(B) \le F_{n+1}$, where $F_0 = 0, F_1 = 1, F_{k+2} = F_{k+1} + F_k$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+By strong induction on $n$: for $n = 0$, $T(\emptyset) = 1 = F_1$.
+For $n \ge 1$, let $p$ be the lexicographically smallest cell of $B$ (leftmost column, lowest row).
+Since the strip has height at most $3$, $p$ has at most two neighbors in $B$ (up or right).
+Pairing $p$ with its unique horizontal neighbor leaves $2(n-1)$ cells; pairing $p$ vertically either leaves $2(n-1)$ cells directly or, when $p$ is at the bottom of a full 3-cell column, forces a second domino at the third cell of that column, leaving $2(n-2)$ cells.
+Summing the branches yields $T(B) \le F_n + F_{n-1} = F_{n+1}$.
+For $|B| = 32$ ($n=16$), this gives $T(B) \le F_{17} = 1597 < 2000$ (\code{short_side_le_3_32_ne_2000}).
+\end{proof}
+
+\paragraph{Run-excess identity and the 24-box reduction (\code{Domino32.Pillar3}, \code{Pillar3Reduction}).}
+Let $H_{\mathrm{runs}}(B)$ and $V_{\mathrm{runs}}(B)$ denote the numbers of maximal contiguous horizontal and vertical runs of cells in $B$.
+Every run of length $\ell$ contains $\ell - 1$ internal edges, so $E_H(B) = |B| - H_{\mathrm{runs}}(B)$ and $E_V(B) = |B| - V_{\mathrm{runs}}(B)$.
+Summing gives $E(B) = 2|B| - H_{\mathrm{runs}}(B) - V_{\mathrm{runs}}(B)$.
+In a true $a \times b$ bounding box, every row contains at least one horizontal run and every column contains at least one vertical run; writing $H_{\mathrm{runs}}(B) = a + \sigma_H$ and $V_{\mathrm{runs}}(B) = b + \sigma_V$ with $\sigma := \sigma_H + \sigma_V \ge 0$, we obtain for $|B| = 32$:
+\begin{equation}\label{eq:sigma}
+  128 - 2E(B) = 2(a + b + \sigma), \qquad\text{i.e.}\qquad a + b + \sigma = 64 - E(B).
+\end{equation}
+For $E(B) \ge 47$, equation~\eqref{eq:sigma} forces $a + b + \sigma \le 17$, and hence both $a + b \le 17$ and $\sigma \le 17 - a - b$.
+Combining $4 \le a \le b$, $ab \ge 32$, and $a + b \le 17$ yields exactly $24$ admissible bounding-box pairs $(a,b)$ (\code{Domino32.boxDimensions24}):
+\begin{align*}
+  &(4,8),\ (4,9),\ (4,10),\ (4,11),\ (4,12),\ (4,13), \\
+  &(5,7),\ (5,8),\ (5,9),\ (5,10),\ (5,11),\ (5,12), \\
+  &(6,6),\ (6,7),\ (6,8),\ (6,9),\ (6,10),\ (6,11), \\
+  &(7,7),\ (7,8),\ (7,9),\ (7,10),\ (8,8),\ (8,9).
+\end{align*}
+Combining Pillars~1--3 yields the conditional theorems \code{Domino32.no32_of_pillar4} and \code{Domino32.no_below_34_of_pillar4}, leaving only Pillar~4 (eliminating these $24$ boxes for $E(B) \ge 47$).
+
+\section{Pillar 4: Exact Broken-Profile DP Certificates for the 24 Boxes}\label{sec:phaseD}
+
+A central engineering lesson of this project is that, inside Lean~4's call-by-name kernel, \emph{simpler exact mathematics beats intricate bit-level optimizations}.
+We deliberately avoid SWAR bit-packing, saturated capping $\min(\cdot, 2000)$ inside intermediate DP vectors, and $V_4/D_4$ dihedral symmetry breaking, adopting instead an \textbf{exact, symmetry-free, plain-\code{Nat}} certificate architecture.
 
 \subsection{Column Encoding and the \texorpdfstring{$\sigma$}{sigma}-Budget}
 
-Given a connected 32-cell board $B$ inside true bounding box $[0, a-1] \times [0, b-1]$ (with $a$ rows and $b$ columns), we encode each column $j \in \{0,\dots,b-1\}$ as a non-zero $a$-bit mask $c_j \in \{1, \dots, 2^a - 1\}$.
-True bounding-box membership implies:
+Given a connected 32-cell board $B$ inside true bounding box $[0, a-1] \times [0, b-1]$ (with $a$ rows and $b$ columns), we encode each column $j \in \{0,\dots,b-1\}$ as a non-zero $a$-bit mask $c_j \in \{1, \dots, 2^a - 1\}$, with the boundary convention $c_{-1} := 0$ and cumulative seen-row masks $s_{-1} := 0$, $s_j := \bigvee_{t=0}^{j} c_t$.
+True bounding-box membership and connectivity imply:
 \begin{itemize}
-  \item every column is non-empty ($0 < c_j < 2^a$) and $\sum_{j=0}^{b-1} \operatorname{popcount}(c_j) = 32$;
-  \item every row $i \in \{0,\dots,a-1\}$ is covered by at least one column;
-  \item adjacent columns intersect ($c_j \mathbin{\&} c_{j+1} > 0$), a necessary condition of connectivity.
+  \item $0 < c_j < 2^a$ for all $j$ and $\sum_{j=0}^{b-1} \operatorname{popcount}(c_j) = 32$;
+  \item every row $i \in \{0,\dots,a-1\}$ is covered ($s_{b-1} = 2^a - 1$);
+  \item adjacent columns intersect ($c_j \mathbin{\&} c_{j+1} > 0$ for $0 \le j < b - 1$).
 \end{itemize}
-For each column $c_j$, let $\operatorname{vCost}(c_j)$ be the number of vertical contiguous runs of $1$-bits in $c_j$ minus $1$, and let $\operatorname{hExtra}(c_{j-1}, s_{j-1}, c_j)$ count rows $i$ where bit $i$ is $1$ in $c_j$, $0$ in $c_{j-1}$, and $1$ in the cumulative seen-row mask $s_{j-1} = \bigvee_{t < j} c_t$.
-In \code{PhaseDSwar.Geometry}, we prove the exact edge-deficit identity: if $E(B) \ge 47$ and $|B| = 32$ in true box $a \times b$, then
+For each column $c_j$, let $\operatorname{vCost}(c_j)$ be the number of contiguous vertical $1$-runs in $c_j$ minus $1$, and let $\operatorname{hExtra}(c_{j-1}, s_{j-1}, c_j)$ count rows $i \in \{0,\dots,a-1\}$ where bit $i$ is $1$ in $c_j$, $0$ in $c_{j-1}$, and $1$ in $s_{j-1}$.
+Then:
+\begin{itemize}
+  \item Summing $\operatorname{vCost}(c_j)$ over $j = 0,\dots,b-1$ counts $V_{\mathrm{runs}}(B) - b = \sigma_V$.
+  \item In any row $i$, the \emph{first} horizontal run begins at a column where bit $i$ of $s_{j-1}$ is $0$; every \emph{subsequent} horizontal run in row $i$ begins at a unique column $j$ where bit $i$ is $1$ in $c_j$, $0$ in $c_{j-1}$, and $1$ in $s_{j-1}$. Thus $\sum_{j=0}^{b-1} \operatorname{hExtra}(c_{j-1}, s_{j-1}, c_j) = H_{\mathrm{runs}}(B) - a = \sigma_H$.
+\end{itemize}
+By~\eqref{eq:sigma}, for every 32-cell board in true box $a \times b$ with $E(B) \ge 47$, we obtain (\code{PhaseDSwar.Geometry}):
 \[
-  \operatorname{spentCols}(c_0,\dots,c_{b-1}) := \sum_{j=0}^{b-1} \bigl(\operatorname{vCost}(c_j) + \operatorname{hExtra}(c_{j-1}, s_{j-1}, c_j)\bigr) \le 17 - a - b.
+  \operatorname{spentCols}(c_0,\dots,c_{b-1}) := \sum_{j=0}^{b-1} \bigl(\operatorname{vCost}(c_j) + \operatorname{hExtra}(c_{j-1}, s_{j-1}, c_j)\bigr) = \sigma \le 17 - a - b.
 \]
-Let $S := 17 - a - b \in \{0, \dots, 5\}$. This tight $\sigma$-budget drastically restricts column transitions.
+Let $S := 17 - a - b \in \{0, \dots, 5\}$. This tight $\sigma$-budget sharply prunes legal column transitions.
 
-\subsection{Exact Adjoint Broken-Profile DP and Pointwise Dominance Tables}
+\subsection{Exact Adjoint Broken-Profile DP, Bands, and Depth-15 Dominance Tries}
 
 In \code{PhaseDSwar.BrokenDP}, we define the exact forward column transfer operator $\mathrm{fwdCol}_{a,c} : (\N \to \N) \to (\N \to \N)$ and its exact adjoint backward operator $\mathrm{bwdCol}_{a,c}$ on profile vectors of length $2^a$, and prove:
 \[
@@ -184,22 +318,27 @@ In \code{PhaseDSwar.BrokenDP}, we define the exact forward column transfer opera
 for every prefix $p$ and suffix $s$ of columns, where $e_0$ is the unit vector at profile $0$.
 Profile vectors are represented as sparse binary trees of height $a$ (\code{Vec}) with exact \code{Nat} leaves (\code{PhaseDSwar.PlainVec}).
 
-To prune search states whose remaining suffixes can never reach $2000$ tilings, we precompute exact componentwise upper-bound tables $W_r(c, s_{\mathrm{rem}}, q, k)$ indexed by remaining columns $r \in \{1,\dots,b\}$, remaining cells $c$, remaining $\sigma$-budget $s_{\mathrm{rem}}$, endpoint-row coverage requirement $q \in \{0,1,2,3\}$, and first-column band index $k$, together with aggregated tables $\mathrm{Agg}_r$ combining all bands compatible with the previous column.
-Every entry of $W_r$ and $\mathrm{Agg}_r$ is verified in Lean's kernel (\code{TableWSound}, \code{TableAggSound}) via a depth-15 binary trie (\code{VecTable}) to dominate $\mathrm{suffixCount}_a(\mathrm{rest})$ pointwise for all valid suffixes $\mathrm{rest}$.
-Consequently, whenever a search state with forward vector $v$ satisfies $\langle v, \mathrm{Agg}_r(\dots) \rangle < 2000$, or band $k$ satisfies $\langle v, W_r(\dots, k) \rangle < 2000$, every completion has tiling count strictly less than $2000$ and is soundly pruned.
+To partition the branching factor by row-occupancy geometry, we divide the $a$ rows into $n_b \in \{1,\dots,4\}$ contiguous bands via the map $i \mapsto \lfloor i \cdot n_b / a \rfloor$.
+The \emph{band mask} of a non-empty column $c$ is the non-zero $n_b$-bit mask $\operatorname{bandMask}(a, n_b, c) \in \{1,\dots,2^{n_b}-1\}$ whose bit $t$ is $1$ iff $c$ contains a cell in band $t$; its zero-based band index is $k := \operatorname{bandMask}(a, n_b, c) - 1 \in \{0,\dots,2^{n_b}-2\} \subseteq \{0,\dots,14\}$.
+Adjacent columns $c_{\mathrm{prev}}, c$ can intersect only if their band masks intersect.
 
-\subsection{Eliminating Call-by-Name Kernel Blowup}
+For each remaining-column layer $r \in \{1,\dots,b\}$, we precompute exact componentwise upper-bound tables $W_r(c, s_{\mathrm{rem}}, q, k)$ indexed by remaining cells $c \le 32$ ($6$ bits), remaining $\sigma$-budget $s_{\mathrm{rem}} < 8$ ($3$ bits), endpoint-row coverage flag $q \in \{0,1,2,3\}$ ($2$ bits, tracking whether rows $0$ and $a-1$ still require coverage), and first-column band index $k < 16$ ($4$ bits).
+These four coordinates pack injectively into a 15-bit key
+\[
+  \operatorname{packKey}(c, s_{\mathrm{rem}}, q, k) := \bigl(((c \cdot 8 + s_{\mathrm{rem}}) \cdot 4 + q) \cdot 16 + k\bigr) < 2^{15},
+\]
+stored in a depth-15 binary trie (\code{VecTable}).
+Alongside $W_r$, we store aggregated tables $\mathrm{Agg}_r$ combining all bands compatible with the previous column's band mask.
+Every entry of $W_r$ and $\mathrm{Agg}_r$ is verified in Lean's kernel (\code{TableWSound}, \code{TableAggSound}) to dominate $\mathrm{suffixCount}_a(\mathrm{rest})$ pointwise for all valid suffixes.
+Whenever a search state with forward vector $v$ satisfies $\langle v, \mathrm{Agg}_r(\dots) \rangle < 2000$ (or band $k$ satisfies $\langle v, W_r(\dots, k) \rangle < 2000$), every completion has tiling count strictly less than $2000$ and is soundly pruned.
 
-A key obstacle in scaling pure-kernel \code{decide} certificates to heights $a \in \{6,7,8\}$ is that Lean~4's kernel reduces terms by call-by-name without sharing \code{let}-bindings across recursive calls.
-Passing symbolic \code{vecFwdCol} thunks nested $d$ levels deep inside a search certificate causes $O(2^d)$ redundant re-evaluation: for example, a single shard of the $6 \times 11$ box timed out after $>10$ minutes under nested thunks.
-We solved this cleanly by emitting concrete normalized \code{Vec} literals at every non-empty branch node and checking each single-step transition via a depth-1 equality check \code{vecEqEval} (\code{validChild_of_step_eqEval}).
-This caps all \code{vecFwdCol} nesting at depth $\le 1$ and reduced the entire $6 \times 11$ box to $87.09\,\mathrm{s}$ wall time.
+\subsection{Eliminating Call-by-Name Kernel Blowup and Zero-Recompute Bridging}
 
-\subsection{Zero-Recompute Isomorphism Bridge}
+Because Lean~4's kernel reduces terms by call-by-name without sharing \code{let}-bindings across recursive calls, nesting symbolic \code{vecFwdCol} thunks $d$ levels deep inside a search certificate causes $O(2^d)$ redundant re-evaluation (causing a single shard of $6 \times 11$ to time out after $>10$ minutes).
+We eliminated this blowup by emitting concrete normalized \code{Vec} literals at every non-empty branch node and checking each single-step transition via a depth-1 equality check \code{vecEqEval} (\code{validChild_of_step_eqEval}), capping all \code{vecFwdCol} nesting at depth $\le 1$ and reducing the entire $6 \times 11$ box to $87.09\,\mathrm{s}$.
 
-To decouple the 3-hour multi-core box certification from Phase~C refactoring, all 24 boxes were certified against the standalone, zero-dependency numeric checker \code{PhaseDCompute} and aggregated into \code{All24Numeric.olean}.
-Once Phase~C (\code{Domino32}) was complete, we proved in \code{PhaseDSwar.BridgeCompute} ($\approx 140$ lines) that \code{PhaseDSwar.suffixCount} and \code{PhaseDCompute.suffixCount} agree on all $m < 2^a$, and that \code{PhaseDSwar.ValidRest} implies \code{PhaseDCompute.ValidRest}.
-This immediately transfers all 24 verified root theorems to \code{PhaseDSwar.ValidSearchState} in seconds, without recomputing a single box.
+Finally, all 24 boxes were certified against the standalone numeric checker \code{PhaseDCompute} and aggregated into \code{All24Numeric.olean}.
+In \code{PhaseDSwar.BridgeCompute} ($\approx 140$ lines), we prove that \code{PhaseDSwar.suffixCount} and \code{PhaseDCompute.suffixCount} agree on all $m < 2^a$ and that \code{PhaseDSwar.ValidRest} implies \code{PhaseDCompute.ValidRest}, transferring all 24 verified root theorems to \code{PhaseDSwar.ValidSearchState} in seconds without recomputing any box.
 
 \section{Verification Statistics and Trusted Computing Base}
 
@@ -249,9 +388,10 @@ $8 \times 9$ & 24,590 & 2,043 & 1,073 & 20,663 & 977.89 & 9,387.33 \\
 Total wall-clock time across all 24 boxes was $10{,}531.22\,\mathrm{s}$ ($\approx 2.93$ hours) and total CPU time was $113{,}789.61\,\mathrm{s}$ ($31.61$ core-hours, $10.8\times$ average parallel speedup).
 
 \paragraph{Axiom audit.}
-Running \texttt{\small\#print axioms} in Lean~4.20.0 on the final unconditional closure module \code{PhaseDSwar.All24} produces verbatim:
+Running \texttt{\small\#print axioms} in Lean~4.20.0 on the reviewer entry point \code{Statement} produces verbatim:
 {\footnotesize
 \begin{verbatim}
+'Statement.D_2000_eq_34' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhaseDSwar.All24.hPillar4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhaseDSwar.All24.no32' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhaseDSwar.All24.no_below_34' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -260,8 +400,10 @@ Running \texttt{\small\#print axioms} in Lean~4.20.0 on the final unconditional 
 \end{verbatim}}
 In addition, \code{Domino32.PhaseCStrictAudit} programmatically inspects all $2{,}239$ public and private theorems in the \code{Domino32} namespace and confirms $0$ forbidden axiom dependencies.
 
-\paragraph{Reproducibility.}
-The complete Lean~4.20.0 source code, C++ certificate generator, parallel build runner, verification logs, and an end-to-end \code{reproduce.sh} script are publicly available at \url{https://github.com/xiayiyi0/D2000-eq-34-Lean4-Proof}.
+\paragraph{Reproducibility and Methodology.}
+The complete Lean~4.20.0 source code (with \code{lean-toolchain}, \code{lakefile.toml}, and \code{lake-manifest.json}), C++ certificate generator, parallel build runner, verification logs, and a clean-room \code{reproduce.sh} script are publicly available at \url{https://github.com/xiayiyi0/D2000-eq-34-Lean4-Proof}.
+Portions of the Lean~4 formalization, C++ certificate emitter, and proof-engineering iteration were developed in human--AI collaboration with large language models.
+Because every lemma and every computational certificate is independently verified from first principles by Lean~4.20.0's kernel under the three standard axioms above, the mathematical validity of Theorem~\ref{thm:main} does not rely on trusting either the human author or any AI assistant.
 
 \begin{thebibliography}{9}
 
@@ -271,10 +413,25 @@ E.~Friedman,
 Problem of the Month, May 2000,
 \url{https://erich-friedman.github.io/mathmagic/0500.html}.
 
+\bibitem{TemperleyFisher1961}
+H.~N.~V.~Temperley and M.~E.~Fisher,
+\emph{Dimer problem in statistical mechanics---an exact result},
+Philosophical Magazine \textbf{6} (1961), no.~68, 1061--1063.
+
 \bibitem{Kasteleyn1961}
 P.~W.~Kasteleyn,
 \emph{The statistics of dimers on a lattice: I. The number of dimer arrangements on a quadratic lattice},
 Physica \textbf{27} (1961), 1209--1225.
+
+\bibitem{Kasteleyn1967}
+P.~W.~Kasteleyn,
+\emph{Graph theory and crystal physics},
+in \emph{Graph Theory and Theoretical Physics}, Academic Press, 1967, pp.~43--110.
+
+\bibitem{Kenyon2009}
+R.~Kenyon,
+\emph{Lectures on dimers},
+in \emph{Statistical Mechanics}, IAS/Park City Mathematics Series, Vol.~16, AMS, 2009, pp.~191--230.
 
 \bibitem{Lean4}
 L.~de~Moura and S.~Ullrich,
