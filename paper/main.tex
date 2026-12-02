@@ -172,7 +172,7 @@ Three properties confirm that this specification faithfully captures the mathema
 
 \section{Mathematical Proof of Pillars 1--3}\label{sec:pillars123}
 
-Let $B \subset \Z^2$ be a finite connected board with $|B|$ cells and $E(B)$ unordered internal grid edges.
+Let $B \subset \Z^2$ be a non-empty finite connected board with $|B|$ cells and $E(B)$ unordered internal grid edges.
 By translation, reflection, and transposition invariance of $T(B)$ (\ttcode{Domino32.Invariance}), we may assume $B$ lies in its minimal axis-aligned bounding box $[0, a-1] \times [0, b-1]$ with $1 \le a \le b$.
 
 \subsection{Pillar 1: Kotani's 34-Cell Witness}
@@ -240,15 +240,34 @@ Every valid bipartite matching therefore contributes the \emph{same} sign to $\d
   (\det K(B))^2 = T(B)^2.
 \]
 
-\paragraph{Step 2: 4-color Gram-matrix Schur bound and collinear distance-2 linearizations.}
-Let $d_u \in \{1,2,3,4\}$ be the degree of $u \in B$ in $G(B)$ (if any vertex has $d_u = 0$, $T(B) = 0$), and let $n_d := |\{u \in B : d_u = d\}|$.
-Consider the two $16 \times 16$ positive-semidefinite Gram matrices $M_B = K K^\top$ (on black cells) and $M_W = K^\top K$ (on white cells).
-Their diagonal entries are $(M)_{u,u} = d_u$, while any pair $u \sim_2 v$ of collinear distance-$2$ cells in $B$ (same color, sharing a unique middle cell along a row or column) has $|(M)_{u,v}| = 1$ (since they share a unique common neighbor in $G(B)$).
-Partitioning each color class into two parity sub-blocks (a 4-coloring of $\Z^2$) makes all collinear distance-$2$ interactions off-diagonal between the two sub-blocks.
-Applying Fischer's inequality and Schur-complement monotonicity (\code{bipartite_block_sq_bound} in \ttcode{Domino32.MatrixIneq}) to both $M_B$ and $M_W$, multiplying the two bounds, and applying 32-term rational AM-GM (\code{Matrix.amgm_pow2}) yields
+\paragraph{Step 2: Two-layer Gram-matrix Schur bound and collinear distance-2 linearizations.}
+Let $d_u \in \{1,2,3,4\}$ be the degree of $u \in B$ in $G(B)$ and let $n_d := |\{u \in B : d_u = d\}|$.
+We may assume $T(B) > 0$ (otherwise $T(B) = 0 \le 1894$ trivially); then every vertex has $d_u \ge 1$ and $\det K = \pm T(B) \neq 0$, so the two $16 \times 16$ Gram matrices $M_B = K K^\top$ (on black cells) and $M_W = K^\top K$ (on white cells) are positive definite, satisfy $\det(M_B) = \det(M_W) = (\det K)^2 = T(B)^2$, and have diagonal entries $(M)_{u,u} = d_u$.
+We decompose each Gram matrix in two layers:
+\begin{enumerate}
+  \item \emph{Row-parity Fischer split (eliminating diagonal distance-$2$ pairs).}
+  Split each color class ($B_{\mathrm{black}}$ and $B_{\mathrm{white}}$) by row parity $r \bmod 2$ into even-row and odd-row sub-blocks, and apply Fischer's inequality (\code{fischer_list_partition}):
+  \[
+    \det(M_B) \le \det(M_{B,\mathrm{even}})\det(M_{B,\mathrm{odd}}), \qquad
+    \det(M_W) \le \det(M_{W,\mathrm{even}})\det(M_{W,\mathrm{odd}}).
+  \]
+  Because diagonal distance-$2$ neighbors $(r,c)$ and $(r \pm 1, c \pm 1)$ have opposite row parities, they are eliminated across this split.
+  Inside any single (color, row-parity) block $S$, two distinct cells $u, v \in S$ share a common neighbor in $G(B)$ \emph{if and only if} they are collinear at distance $2$ ($u \sim_2 v$, sharing a unique midpoint in $B$; \code{same_parity_common_neighbor}), in which case $|(M)_{u,v}| = 1$, and $(M)_{u,v} = 0$ otherwise.
+  In particular, holes in $B$ cannot introduce any non-collinear off-diagonal entries inside $M_S$.
+
+  \item \emph{Diagonal-parity bipartite split and bidirectional Schur bound.}
+  Partition each block $S$ further into $S_A$ and $S_B$ according to $(r + c) \bmod 4 \in \{0, 1\}$ (\ttcode{isColorA}).
+  Every collinear distance-$2$ step $(r,c) \mapsto (r, c \pm 2)$ or $(r \pm 2, c)$ preserves both checkerboard color and row parity (\code{colDist2_preserves_color_and_row}) while shifting $r + c$ by $\pm 2$, hence flipping \ttcode{isColorA} (\code{colDist2_flips_isColorA}).
+  Consequently, both diagonal sub-blocks $M_{S_A, S_A}$ and $M_{S_B, S_B}$ of $M_S = \begin{pmatrix} D_1 & C \\ C^\top & D_2 \end{pmatrix}$ are \emph{strictly diagonal}, even when $B$ contains arbitrary holes.
+  Taking the Schur complement $D_2 - C^\top D_1^{-1} C$ and applying Hadamard's inequality yields $\det(M_S) \le (\prod_{u \in S} d_u) \prod_{v \in S_B} (1 - x_v)$, where $x_u := \sum_{v : u \sim_2 v} \frac{1}{d_u d_v}$.
+  Swapping the roles of $(S_A, S_B)$ gives the complementary bound with $\prod_{u \in S_A} (1 - x_u)$, and multiplying the two directions produces the squared bound (\code{bipartite_block_sq_bound} in \ttcode{Domino32.MatrixIneq}):
+  \[
+    (\det M_S)^2 \le \Bigl(\prod_{u \in S} d_u^2\Bigr) \prod_{u \in S} (1 - x_u), \qquad 1 - x_u > 0.
+  \]
+\end{enumerate}
+Multiplying this squared inequality across all four blocks ($M_{B,\mathrm{even}}, M_{B,\mathrm{odd}}, M_{W,\mathrm{even}}, M_{W,\mathrm{odd}}$) yields $(\det M_B)^2 (\det M_W)^2 = T(B)^8$ on the left, and applying 32-term rational AM-GM (\code{Matrix.amgm_pow2}) to $\prod_{u \in B} (1 - x_u)$ gives
 \[
-  32^{32}\, T(B)^8 \le \Bigl(\prod_{u \in B} d_u^2\Bigr)\Bigl(32 - \sum_{u \in B} x_u\Bigr)^{32}, \qquad
-  x_u := \sum_{v : u \sim_2 v} \frac{1}{d_u d_v}.
+  32^{32}\, T(B)^8 \le \Bigl(\prod_{u \in B} d_u^2\Bigr)\Bigl(32 - \sum_{u \in B} x_u\Bigr)^{32}.
 \]
 Let $c(u) := |\{v \in B : u \sim_2 v\}| \le d_u$.
 Every degree-$4$ cell is the middle of $2$ collinear length-$2$ paths (contributing $4$ directed pairs) and every degree-$3$ cell is the middle of $1$ such path ($2$ directed pairs), so $\sum_{u \in B} c(u) \ge 4 n_4 + 2 n_3$.
@@ -379,7 +398,9 @@ These four coordinates pack injectively into a 15-bit key
 \]
 stored in a depth-15 binary trie (\ttcode{VecTable}).
 Alongside $W_r$, we store aggregated tables $\mathrm{Agg}_r$ combining all bands compatible with the previous column's band mask.
-Every entry of $W_r$ and $\mathrm{Agg}_r$ is verified in Lean's kernel (\ttcode{TableWSound}, \ttcode{TableAggSound}) to dominate $\mathrm{suffixCount}_a(\mathrm{rest})$ pointwise for all valid suffixes.
+Note that the 15-bit key of $W_r$ intentionally omits the preceding column $c_{j-1}$ and the middle-row bits of the seen-row mask $s_{j-1}$: each table entry bounds a \emph{relaxed} suffix language that drops the cross-boundary $\operatorname{hExtra}$ penalty and relaxes middle-row coverage constraints (retaining only the endpoint-row flag $q$ and first-column band $k$).
+Because relaxing constraints only enlarges the set of admissible suffixes, any pointwise upper bound over the relaxed set automatically dominates $\mathrm{suffixCount}_a(\mathrm{rest})$ for every true suffix $\mathrm{rest}$.
+Every entry of $W_r$ and $\mathrm{Agg}_r$ is verified in Lean's kernel (\ttcode{TableWSound}, \ttcode{TableAggSound}) to satisfy this pointwise dominance property.
 Whenever a search state with forward vector $v$ satisfies $\langle v, \mathrm{Agg}_r(\dots) \rangle < 2000$ (or band $k$ satisfies $\langle v, W_r(\dots, k) \rangle < 2000$), every completion has tiling count strictly less than $2000$ and is soundly pruned.
 Conversely, branches not pruned by these upper bounds---including boards with $T(B) > 2000$, such as the full $4 \times 8$ rectangle with $2{,}245$ tilings---are expanded down to leaf nodes ($r = 0$, complete 32-cell boards), where the exact forward DP value $v(0) = T(B)$ is computed and checked in the kernel to satisfy $v(0) \neq 2000$.
 
