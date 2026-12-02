@@ -425,7 +425,7 @@ Table~\ref{tab:all24} reports the exact per-box certificate sizes and timings.
 \setlength{\tabcolsep}{5.5pt}
 \begin{tabular}{@{}crrrrrr@{}}
 \toprule
-Box $a \times b$ & Search nodes & $W$ vectors & $\mathrm{Agg}$ vectors & $W$ table steps & Wall (s) & CPU (s) \\
+Box $a \times b$ & Search nodes & $W$ vectors & $\mathrm{Agg}$ vectors & $W$ table steps & Wall (s) & Worker (s) \\
 \midrule
 $4 \times 8$ & 9 & 16 & 0 & 0 & 8.07 & 4.95 \\
 $4 \times 9$ & 566 & 305 & 176 & 642 & 22.96 & 23.15 \\
@@ -457,7 +457,8 @@ $8 \times 9$ & 24,590 & 2,043 & 1,073 & 20,663 & 977.89 & 9,387.33 \\
 \end{tabular}
 \end{table}
 
-The sum of per-box wall times across all 24 boxes was $10{,}531.22\,\mathrm{s}$ ($\approx 2.93$ hours) and total CPU time was $113{,}789.61\,\mathrm{s}$ ($31.61$ core-hours, $10.8\times$ average parallel speedup).
+The sum of per-box wall times across all 24 boxes was $10{,}531.22\,\mathrm{s}$ ($\approx 2.93$ hours), and the cumulative per-shard worker elapsed time (\ttcode{Worker (s)}, summed across parallel Lean subprocesses by \ttcode{tools/run\_box.py}) was $113{,}789.61\,\mathrm{s}$ ($31.61$ worker-hours, $10.8\times$ ratio).
+An independent clean-room replay from zero pre-existing \ttcode{.olean} files on the same 16-core environment completed all 24 boxes, final closure modules, and audits in $10{,}997.78\,\mathrm{s}$ wall time and $117{,}351.43\,\mathrm{s}$ OS-measured CPU time ($32.60$ core-hours via \ttcode{/proc} accounting), with $16{,}716$ generated box source files scanned ($0$ forbidden tokens).
 
 \paragraph{Axiom audit.}
 Running \ttcode{\#print axioms} in Lean~4.20.0 on the reviewer entry point \ttcode{Statement} produces verbatim:
