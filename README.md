@@ -1,5 +1,7 @@
 # Unconditional Lean 4.20.0 Formal Proof of `D(2000) = 34`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24753020.svg)](https://doi.org/10.5281/zenodo.24753020)
+
 This repository contains the complete, self-contained Lean 4.20.0 formalization, C++ certificate generator, verification receipts, and paper for the unconditional proof of:
 
 > **Reviewer Entry Point (`lean/Statement.lean` — `Statement.D_2000_eq_34`)**:
