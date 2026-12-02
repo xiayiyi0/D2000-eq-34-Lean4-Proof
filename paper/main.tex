@@ -115,7 +115,7 @@ We therefore reproduce the core Lean~4 definitions and reviewer entry point in S
 Cells are pairs $(r, c) \in \Z \times \Z$ with row index $r$ (\ttcode{p.1}) and column index $c$ (\ttcode{p.2}).
 Finite sets of cells $B \subset \Z^2$ are represented canonically as strictly increasing lists under lexicographic order \ttcode{cellLt} on $\Z \times \Z$.
 Every finite subset $B \subset \Z^2$ has a unique strictly sorted list representation, so quantifying over strictly sorted lists is equivalent to quantifying over all finite subsets of $\Z^2$.
-Below are the core definitions verbatim from \code{lean/Domino32/Basic.lean}, \code{lean/Domino32/Connectivity.lean}, \code{lean/Domino32/Kotani.lean}, and the standalone reviewer entry point \code{lean/Statement.lean} (omitting only the structural \ttcode{termination\_by}/\ttcode{decreasing\_by} clause of \ttcode{matchingEnum} and the proof body of \ttcode{D\_2000\_eq\_34}):
+Below are the core definitions verbatim from \code{lean/Domino32/Basic.lean}, \code{lean/Domino32/Connectivity.lean}, \code{lean/Domino32/Kotani.lean}, and the standalone reviewer entry point \code{lean/Statement.lean} (omitting only the \ttcode{termination\_by}/\ttcode{decreasing\_by} clause of \ttcode{matchingEnum} and the proof body of \ttcode{D\_2000\_eq\_34}):
 
 {\footnotesize
 \begin{verbatim}
@@ -381,7 +381,7 @@ stored in a depth-15 binary trie (\ttcode{VecTable}).
 Alongside $W_r$, we store aggregated tables $\mathrm{Agg}_r$ combining all bands compatible with the previous column's band mask.
 Every entry of $W_r$ and $\mathrm{Agg}_r$ is verified in Lean's kernel (\ttcode{TableWSound}, \ttcode{TableAggSound}) to dominate $\mathrm{suffixCount}_a(\mathrm{rest})$ pointwise for all valid suffixes.
 Whenever a search state with forward vector $v$ satisfies $\langle v, \mathrm{Agg}_r(\dots) \rangle < 2000$ (or band $k$ satisfies $\langle v, W_r(\dots, k) \rangle < 2000$), every completion has tiling count strictly less than $2000$ and is soundly pruned.
-Conversely, branches not pruned by these upper bounds---including boards with $T(B) > 2000$, such as the full $4 \times 8$ rectangle with $12{,}988{,}816$ tilings---are expanded down to leaf nodes ($r = 0$, complete 32-cell boards), where the exact forward DP value $v(0) = T(B)$ is computed and checked in the kernel to satisfy $v(0) \neq 2000$.
+Conversely, branches not pruned by these upper bounds---including boards with $T(B) > 2000$, such as the full $4 \times 8$ rectangle with $2{,}245$ tilings---are expanded down to leaf nodes ($r = 0$, complete 32-cell boards), where the exact forward DP value $v(0) = T(B)$ is computed and checked in the kernel to satisfy $v(0) \neq 2000$.
 
 \subsection{Eliminating Kernel Reduction Blowup and Zero-Recompute Bridging}
 
