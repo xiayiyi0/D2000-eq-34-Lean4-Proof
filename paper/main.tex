@@ -87,7 +87,10 @@ Restricting to edge-connected boards in
 \[
   D(n) := \min\{\,|B| : B \subset \Z^2 \text{ is a connected polyomino with } T(B) = n\,\}
 \]
-is without loss of generality for any $n \ge 1$: if a disconnected finite board $B = B_1 \sqcup \dots \sqcup B_r$ has $T(B) \neq 0$, then every component $B_i$ has even cardinality; translating two components so they share a single grid edge cannot introduce any new domino tiling (a domino crossing that bridge would leave each side with an odd number of cells), so gluing components one by one yields a connected polyomino of the same area and the same tiling count.
+is without loss of generality for any $n \ge 1$: if a disconnected finite board $B = B_1 \sqcup \dots \sqcup B_r$ has $T(B) \neq 0$, then every component $B_i$ has even cardinality.
+We can assemble the components sequentially without changing $|B|$ or $T(B)$: given an already-connected sub-collection $A$ and a next component $B_i$, let $p_{\max} = (r_{\max}, c_{\max})$ be the lexicographically largest cell of $A$ (bottommost occupied row, rightmost cell in that row) and let $q_{\min} = (r_{\min}, c_{\min})$ be the lexicographically smallest cell of $B_i$ (topmost occupied row, leftmost cell in that row).
+Translating $B_i$ so that $q_{\min}$ lands at $(r_{\max} + 1, c_{\max})$ ensures that every cell of $A$ lies in rows $\le r_{\max}$ (columns $\le c_{\max}$ in row $r_{\max}$) while every cell of the translated copy $B_i'$ lies in rows $\ge r_{\max} + 1$ (columns $\ge c_{\max}$ in row $r_{\max} + 1$).
+Hence $A$ and $B_i'$ are strictly disjoint and share \emph{exclusively} the single vertical grid edge $\{(r_{\max}, c_{\max}), (r_{\max} + 1, c_{\max})\}$; no domino can cross this unique bridge without leaving both sides of odd cardinality, so $T(A \cup B_i') = T(A) T(B_i)$ and induction over $i$ yields a connected polyomino of the same area and tiling count.
 
 Yoshiyuki Kotani and T.~Arimatsu independently constructed 34-cell connected polyominoes with $T(B) = 2000$, establishing $D(2000) \le 34$.
 On the lower-bound side, Trevor Green and contributors to~\cite{Friedman2000} established $D(2000) \ge 30$ via maximum-tiling growth bounds for small polyominoes (in particular, bounding the maximum tiling count of 28-cell boards below $2000$).
@@ -115,7 +118,7 @@ We therefore reproduce the core Lean~4 definitions and reviewer entry point in S
 Cells are pairs $(r, c) \in \Z \times \Z$ with row index $r$ (\ttcode{p.1}) and column index $c$ (\ttcode{p.2}).
 Finite sets of cells $B \subset \Z^2$ are represented canonically as strictly increasing lists under lexicographic order \ttcode{cellLt} on $\Z \times \Z$.
 Every finite subset $B \subset \Z^2$ has a unique strictly sorted list representation, so quantifying over strictly sorted lists is equivalent to quantifying over all finite subsets of $\Z^2$.
-Below are the core definitions verbatim from \code{lean/Domino32/Basic.lean}, \code{lean/Domino32/Connectivity.lean}, \code{lean/Domino32/Kotani.lean}, and the standalone reviewer entry point \code{lean/Statement.lean} (omitting only the \ttcode{termination\_by}/\ttcode{decreasing\_by} clause of \ttcode{matchingEnum} and the proof body of \ttcode{D\_2000\_eq\_34}):
+Below are the core definitions verbatim from \code{lean/Domino32/Basic.lean}, \code{lean/Domino32/Connectivity.lean}, \code{lean/Domino32/Kotani.lean}, and the standalone reviewer entry point \code{lean/Statement.lean} (omitting only the \ttcode{termination\_by}/\ttcode{decreasing\_by} clause of \ttcode{matchingEnum} and the proof body of \ttcode{D\_2000\_eq\_34}; note that \ttcode{kotaniMasks}/\ttcode{kotaniCells}---where the helper \ttcode{boardOfMasks} expands each row bitmask into \ttcode{(row, col)} cells---serve only as the internal witness for \ttcode{Achievable 2000 34} and are not part of the semantic specification of \ttcode{D\_2000\_eq\_34}):
 
 {\footnotesize
 \begin{verbatim}
@@ -226,7 +229,7 @@ Define the $m \times m$ bipartite Kasteleyn matrix $K(B)$ with entries $K_{u,w} 
   k_B(e) :=
   \begin{cases}
     0 & \text{if } e \text{ is vertical}, \\
-    \bigl|\{p \in B : p_2 = c \text{ and } p_1 \ge r\}\bigr| \bmod 2 & \text{if } e = \{(r,c),(r,c+1)\} \text{ is horizontal}.
+    \bigl|\{(p_1, p_2) \in B : p_2 = c \text{ and } p_1 \ge r\}\bigr| \bmod 2 & \text{if } e = \{(r,c),(r,c+1)\} \text{ is horizontal}.
   \end{cases}
 \]
 This board-dependent signing automatically handles arbitrary holes in $B$: by an exact discrete Stokes/Fubini identity (\code{kasteleyn_fubini}), for any simple cycle $C$ of even length $|C|$ in $G(B)$, the XOR of $k_B(e)$ along $C$ equals
@@ -256,11 +259,17 @@ We decompose each Gram matrix in two layers:
   In particular, holes in $B$ cannot introduce any non-collinear off-diagonal entries inside $M_S$.
 
   \item \emph{Diagonal-parity bipartite split and bidirectional Schur bound.}
-  Partition each block $S$ further into $S_A$ and $S_B$ according to $(r + c) \bmod 4 \in \{0, 1\}$ (\ttcode{isColorA}).
+  Partition each block $S$ further into $S_A$ and $S_B$ according to whether $(r + c) \bmod 4 \in \{0, 1\}$ (\ttcode{isColorA}) or $\{2, 3\}$ (equivalently $\lfloor (r + c)/2 \rfloor \bmod 2 \in \{0, 1\}$).
   Every collinear distance-$2$ step $(r,c) \mapsto (r, c \pm 2)$ or $(r \pm 2, c)$ preserves both checkerboard color and row parity (\code{colDist2_preserves_color_and_row}) while shifting $r + c$ by $\pm 2$, hence flipping \ttcode{isColorA} (\code{colDist2_flips_isColorA}).
   Consequently, both diagonal sub-blocks $M_{S_A, S_A}$ and $M_{S_B, S_B}$ of $M_S = \begin{pmatrix} D_1 & C \\ C^\top & D_2 \end{pmatrix}$ are \emph{strictly diagonal}, even when $B$ contains arbitrary holes.
-  Taking the Schur complement $D_2 - C^\top D_1^{-1} C$ and applying Hadamard's inequality yields $\det(M_S) \le (\prod_{u \in S} d_u) \prod_{v \in S_B} (1 - x_v)$, where $x_u := \sum_{v : u \sim_2 v} \frac{1}{d_u d_v}$.
-  Swapping the roles of $(S_A, S_B)$ gives the complementary bound with $\prod_{u \in S_A} (1 - x_u)$, and multiplying the two directions produces the squared bound (\code{bipartite_block_sq_bound} in \ttcode{Domino32.MatrixIneq}):
+  Because the row-parity split in Step~2.1 eliminated diagonal distance-$2$ pairs (the only pairs in $\Z^2$ that can share two grid neighbors), every non-zero entry $C_{u,v} = (M_S)_{u,v}$ corresponds to a collinear distance-$2$ pair $u \sim_2 v$ with a unique common midpoint in $B$, so $C_{u,v}^2 = 1$.
+  Thus the $(v,v)$ diagonal entry of the Schur complement $D_2 - C^\top D_1^{-1} C$ is
+  \[
+    (D_2 - C^\top D_1^{-1} C)_{v,v} = d_v - \sum_{u \in S_A} \frac{C_{u,v}^2}{d_u} = d_v - \sum_{u : u \sim_2 v} \frac{1}{d_u} = d_v(1 - x_v), \qquad x_v := \sum_{u : u \sim_2 v} \frac{1}{d_u d_v}.
+  \]
+  Moreover, because $M_B$ and $M_W$ are strictly positive definite when $T(B) > 0$, every principal submatrix $M_S$ and its Schur complement $D_2 - C^\top D_1^{-1} C$ are strictly positive definite, forcing every diagonal entry $d_v(1 - x_v) > 0$ and hence $1 - x_v > 0$.
+  Applying Hadamard's inequality to the Schur complement yields $\det(M_S) = \det(D_1)\det(D_2 - C^\top D_1^{-1} C) \le (\prod_{u \in S} d_u) \prod_{v \in S_B} (1 - x_v)$.
+  Swapping the roles of $(S_A, S_B)$ gives the complementary bound with $\prod_{u \in S_A} (1 - x_u)$ (and $1 - x_u > 0$ for all $u \in S_A$), and multiplying the two directions produces the squared bound (\code{bipartite_block_sq_bound} in \ttcode{Domino32.MatrixIneq}):
   \[
     (\det M_S)^2 \le \Bigl(\prod_{u \in S} d_u^2\Bigr) \prod_{u \in S} (1 - x_u), \qquad 1 - x_u > 0.
   \]
@@ -287,10 +296,12 @@ Hence $\sum_{u \in B} x_u \ge X(n_3, n_4) := \max\!\bigl(\frac{2(n_3 + n_4)}{9},
 \]
 
 \paragraph{Step 3: Monotonicity reduction to 15 rational checks.}
-In \ttcode{Domino32.Pillar2Bound}, we prove that over all degree sequences with $n_1 + n_2 + n_3 + n_4 = 32$ and $n_1 + 2n_2 + 3n_3 + 4n_4 = 2E \le 92$, the upper bound $F_8(n_2, n_3, n_4)$ is non-decreasing under two elementary local moves:
-(i) raising a vertex's degree by $1$ (saturating $2E \to 92$, \code{pillar2_reduce_to_92}), where the factor $(d+1)^2/d^2 \ge 16/9$ easily dominates any decrease in $(32 - X)^{32}$;
-and (ii) balancing a degree-$1$ vertex with a degree-$3$ or degree-$4$ vertex ($(1,3) \mapsto (2,2)$ or $(1,4) \mapsto (2,3)$, \code{pillar2_reduce_n1_zero}), which strictly increases $\prod d_u^2$ (since $2^2 \cdot 2^2 = 16 > 9 = 1^2 \cdot 3^2$ and $2^2 \cdot 3^2 = 36 > 16 = 1^2 \cdot 4^2$) while never increasing $X(n_3, n_4)$.
-These moves reduce every case with $E \le 46$ to $2E = 92$ and $n_1 = 0$, leaving only the $15$ integer degree sequences
+In \ttcode{Domino32.Pillar2Bound}, we prove that over all non-negative integer degree sequences with $n_1 + n_2 + n_3 + n_4 = 32$ and $n_1 + 2n_2 + 3n_3 + 4n_4 = 2E \le 92$, the upper bound $F_8(n_2, n_3, n_4)$ is non-decreasing under two elementary local moves:
+(i) raising a vertex's degree by $1$ (saturating $2E \to 92$, \code{pillar2_reduce_to_92}), where the factor $(d+1)^2/d^2 \ge 16/9$ dominates any decrease in $(32 - X)^{32}$;
+and (ii) once $2E = 92$, subtracting $2(n_1 + n_2 + n_3 + n_4) = 64$ from $n_1 + 2n_2 + 3n_3 + 4n_4 = 92$ yields $n_3 + 2n_4 = 28 + n_1$, which forces $n_3 + n_4 \ge 15 > 0$ whenever $n_1 > 0$.
+Thus a degree-$3$ or degree-$4$ vertex is always available to balance any degree-$1$ vertex via $(1,3) \mapsto (2,2)$ or $(1,4) \mapsto (2,3)$ (\code{pillar2_reduce_n1_zero}) while keeping $n_3, n_4 \ge 0$.
+Each balancing move strictly increases $\prod d_u^2$ (since $2^2 \cdot 2^2 = 16 > 9 = 1^2 \cdot 3^2$ and $2^2 \cdot 3^2 = 36 > 16 = 1^2 \cdot 4^2$) and never increases $X(n_3, n_4)$: $(1,3) \mapsto (2,2)$ decreases $n_3$ by $1$, while $(1,4) \mapsto (2,3)$ preserves $n_3 + n_4$ and decreases $5n_3 + 6n_4$ by $1$, so $(32 - X(n_3, n_4))^{32}$ never decreases.
+At termination ($n_1 = 0$ and $2E = 92$), the system $n_2 + n_3 + n_4 = 32$ and $2n_2 + 3n_3 + 4n_4 = 92$ gives $n_3 = 28 - 2n_4$ and $n_2 = n_4 + 4$, so non-negativity $n_3 \ge 0$ forces $k := n_4 \in \{0, 1, \dots, 14\}$, leaving only the $15$ integer degree sequences
 \[
   (n_2, n_3, n_4) = (k+4,\; 28-2k,\; k), \qquad k \in \{0, 1, \dots, 14\}.
 \]
@@ -338,7 +349,9 @@ For $|B| = 32$ ($n = 16$), this yields $T(B) \le F_{17} = 1597 < 2000$ (\code{sh
 Let $H_{\mathrm{runs}}(B)$ and $V_{\mathrm{runs}}(B)$ denote the numbers of maximal contiguous horizontal and vertical runs of cells in $B$.
 Every run of length $\ell$ contains $\ell - 1$ internal edges, so $E_H(B) = |B| - H_{\mathrm{runs}}(B)$ and $E_V(B) = |B| - V_{\mathrm{runs}}(B)$.
 Summing gives $E(B) = 2|B| - H_{\mathrm{runs}}(B) - V_{\mathrm{runs}}(B)$.
-In a true $a \times b$ bounding box, every row contains at least one horizontal run and every column contains at least one vertical run; writing $H_{\mathrm{runs}}(B) = a + \sigma_H$ and $V_{\mathrm{runs}}(B) = b + \sigma_V$ with $\sigma := \sigma_H + \sigma_V \ge 0$, we obtain for $|B| = 32$:
+In a true (minimal) $a \times b$ bounding box $[0, a-1] \times [0, b-1]$, the boundary rows $0, a-1$ and boundary columns $0, b-1$ are occupied by definition.
+Because $B$ is edge-connected, any path in $G(B)$ joining opposite boundaries changes its row or column index by at most $1$ per step and must therefore intersect every intermediate row $0 < r < a-1$ and every intermediate column $0 < c < b-1$.
+Hence every row contains at least one horizontal run and every column contains at least one vertical run; writing $H_{\mathrm{runs}}(B) = a + \sigma_H$ and $V_{\mathrm{runs}}(B) = b + \sigma_V$ with $\sigma := \sigma_H + \sigma_V \ge 0$, we obtain for $|B| = 32$:
 \begin{equation}\label{eq:sigma}
   128 - 2E(B) = 2(a + b + \sigma), \qquad\text{i.e.}\qquad a + b + \sigma = 64 - E(B).
 \end{equation}
@@ -360,12 +373,14 @@ We deliberately avoid SWAR bit-packing, saturated capping $\min(\cdot, 2000)$ in
 \subsection{Column Encoding and the \texorpdfstring{$\sigma$}{sigma}-Budget}
 
 Given a connected 32-cell board $B$ inside true bounding box $[0, a-1] \times [0, b-1]$ (with $a$ rows and $b$ columns), we encode each column $j \in \{0,\dots,b-1\}$ as a non-zero $a$-bit mask $c_j \in \{1, \dots, 2^a - 1\}$, with the boundary convention $c_{-1} := 0$ and cumulative seen-row masks $s_{-1} := 0$, $s_j := \bigvee_{t=0}^{j} c_t$.
-True bounding-box membership and connectivity imply:
+True bounding-box membership and edge-connectivity imply:
 \begin{itemize}
   \item $0 < c_j < 2^a$ for all $j$ and $\sum_{j=0}^{b-1} \operatorname{popcount}(c_j) = 32$;
   \item every row $i \in \{0,\dots,a-1\}$ is covered ($s_{b-1} = 2^a - 1$);
-  \item adjacent columns intersect ($c_j \mathbin{\&} c_{j+1} > 0$ for $0 \le j < b - 1$).
+  \item adjacent columns intersect ($c_j \mathbin{\&} c_{j+1} > 0$ for $0 \le j < b - 1$): since $B$ is edge-connected and meets both column $0$ and column $b-1$, any path from column $0$ to column $b-1$ must cross from column $j$ to column $j+1$ via at least one horizontal edge $\{(i, j), (i, j+1)\}$.
 \end{itemize}
+Note that relaxing full graph connectivity to adjacent-column intersection (together with the $\sigma$-budget below) is a sound \emph{over-approximation}: when columns contain multiple vertical runs ($\sigma_V > 0$), a column sequence can satisfy all four constraints while encoding a globally disconnected board.
+Because Pillar~4 proves a universal non-existence statement ($\forall B,\; T(B) \neq 2000$), verifying $T(B) \neq 2000$ across this strictly larger superset of column sequences \emph{a fortiori} rules out all connected 32-cell boards with $E(B) \ge 47$, without needing to track connected-component partitions across the column frontier.
 For each column $c_j$, let $\operatorname{vCost}(c_j)$ be the number of contiguous vertical $1$-runs in $c_j$ minus $1$, and let $\operatorname{hExtra}(c_{j-1}, s_{j-1}, c_j)$ count rows $i \in \{0,\dots,a-1\}$ where bit $i$ is $1$ in $c_j$, $0$ in $c_{j-1}$, and $1$ in $s_{j-1}$.
 Then:
 \begin{itemize}
@@ -380,21 +395,28 @@ Let $S := 17 - a - b \in \{0, \dots, 5\}$. This tight $\sigma$-budget sharply pr
 
 \subsection{Exact Adjoint Broken-Profile DP, Bands, and Depth-15 Dominance Tries}
 
-In \ttcode{PhaseDSwar.BrokenDP}, we define the exact forward column transfer operator $\mathrm{fwdCol}_{a,c} : (\N \to \N) \to (\N \to \N)$ and its exact adjoint backward operator $\mathrm{bwdCol}_{a,c}$ on profile vectors of length $2^a$, and prove:
+In \ttcode{PhaseDSwar.BrokenDP}, a profile mask $m \in \{0,\dots,2^a - 1\}$ records which rows $i \in \{0,\dots,a-1\}$ have a horizontal domino protruding from the previous column into the current column $c$.
+The exact forward column transfer operator $\mathrm{fwdCol}_{a,c} : (\N \to \N) \to (\N \to \N)$ sweeps rows $r = 0, \dots, a-1$ sequentially via \ttcode{fwdRowStep}:
+\begin{itemize}
+  \item if row $r$ is absent from $c$ ($\mathrm{bit}(c, r) = 0$), then no domino may protrude at $r$: profiles with $\mathrm{bit}(m, r) = 1$ map to $0$, while profiles with $\mathrm{bit}(m, r) = 0$ pass unchanged;
+  \item if row $r$ is present in $c$ ($\mathrm{bit}(c, r) = 1$), then a profile $m$ with $\mathrm{bit}(m, r) = 1$ receives the weight from $m - 2^r$ (starting a new outgoing horizontal domino at $r$), while a profile $m$ with $\mathrm{bit}(m, r) = 0$ receives the weight from $m + 2^r$ (closing an incoming horizontal domino at $r$) plus, whenever $r + 1 < a$ and $\mathrm{bit}(m, r+1) = 1$, the weight from $m - 2^{r+1}$ (placing a vertical domino covering rows $r$ and $r+1$, marking bit $r+1$ as occupied in the current column for step $r+1$).
+\end{itemize}
+Its exact adjoint backward operator $\mathrm{bwdCol}_{a,c}$ sweeps rows in reverse order so that $\langle \mathrm{fwdCol}_{a,c}(v), f \rangle = \langle v, \mathrm{bwdCol}_{a,c}(f) \rangle$ on $\N^{2^a}$.
+Defining $\mathrm{suffixCount}_a(s)$ by folding $\mathrm{bwdCol}$ over a suffix $s$ starting from the zero-profile unit vector $e_0$, induction gives
 \[
   \langle \mathrm{fwdCols}_a(p, e_0),\, \mathrm{suffixCount}_a(s) \rangle = T(\mathrm{colBoard}_a(p \mathbin{+\!+} s))
 \]
-for every prefix $p$ and suffix $s$ of columns, where $e_0$ is the unit vector at profile $0$.
+for every prefix $p$ and suffix $s$ of columns; in particular, at $s = []$, the terminal evaluation $v(0) = \mathrm{fwdCols}_a(p, e_0)(0)$ equals $T(\mathrm{colBoard}_a(p))$ (\code{suffixCount_zero_eq_tilingCount}).
 Profile vectors are represented as sparse binary trees of height $a$ (\ttcode{Vec}) with exact \ttcode{Nat} leaves (\ttcode{PhaseDSwar.PlainVec}).
 
 To partition the branching factor by row-occupancy geometry, we divide the $a$ rows into $n_b \in \{1,\dots,4\}$ contiguous bands via the map $i \mapsto \lfloor i \cdot n_b / a \rfloor$.
 The \emph{band mask} of a non-empty column $c$ is the non-zero $n_b$-bit mask $\operatorname{bandMask}(a, n_b, c) \in \{1,\dots,2^{n_b}-1\}$ whose bit $t$ is $1$ iff $c$ contains a cell in band $t$; its zero-based band index is $k := \operatorname{bandMask}(a, n_b, c) - 1 \in \{0,\dots,2^{n_b}-2\} \subseteq \{0,\dots,14\}$.
 Adjacent columns $c_{\mathrm{prev}}, c$ can intersect only if their band masks intersect.
 
-For each remaining-column layer $r \in \{1,\dots,b\}$, we precompute exact componentwise upper-bound tables $W_r(c_{\mathrm{rem}}, s_{\mathrm{rem}}, q, k)$ indexed by remaining cells $c_{\mathrm{rem}} \le 32$ ($6$ bits), remaining $\sigma$-budget $s_{\mathrm{rem}} < 8$ ($3$ bits), endpoint-row coverage flag $q \in \{0,1,2,3\}$ ($2$ bits, tracking whether rows $0$ and $a-1$ still require coverage), and first-column band index $k < 16$ ($4$ bits).
-These four coordinates pack injectively into a 15-bit key
+For each remaining-column layer $r \in \{1,\dots,b\}$, we precompute exact componentwise upper-bound tables $W_r(c_{\mathrm{rem}}, s_{\mathrm{rem}}, q, k)$ indexed by remaining cells $c_{\mathrm{rem}} \in \{0,\dots,32\} \subset [0, 2^6-1]$ (a $6$-bit field occupying bits $9 \dots 14$), remaining $\sigma$-budget $s_{\mathrm{rem}} < 8$ ($3$ bits), endpoint-row coverage flag $q \in \{0,1,2,3\}$ ($2$ bits, tracking whether rows $0$ and $a-1$ still require coverage), and first-column band index $k < 16$ ($4$ bits).
+These four coordinates pack injectively into a 15-bit key ($6 + 3 + 2 + 4 = 15$ bits, maximum value $32 \cdot 512 + 511 = 16{,}895 < 2^{15}$):
 \[
-  \operatorname{packKey}(c_{\mathrm{rem}}, s_{\mathrm{rem}}, q, k) := \bigl(((c_{\mathrm{rem}} \cdot 8 + s_{\mathrm{rem}}) \cdot 4 + q) \cdot 16 + k\bigr) < 2^{15},
+  \operatorname{packKey}(c_{\mathrm{rem}}, s_{\mathrm{rem}}, q, k) := \bigl(((c_{\mathrm{rem}} \cdot 8 + s_{\mathrm{rem}}) \cdot 4 + q) \cdot 16 + k\bigr) = 512\,c_{\mathrm{rem}} + 64\,s_{\mathrm{rem}} + 16\,q + k < 2^{15},
 \]
 stored in a depth-15 binary trie (\ttcode{VecTable}).
 Alongside $W_r$, we store aggregated tables $\mathrm{Agg}_r$ combining all bands compatible with the previous column's band mask.
@@ -409,8 +431,11 @@ Conversely, branches not pruned by these upper bounds---including boards with $T
 In our initial prototype, nesting symbolic \ttcode{vecFwdCol} thunks $d$ levels deep inside a search certificate caused exponential kernel blowup because Lean~4's kernel does not share the reduction of repeated subterms across these recursive calls (a single shard of $6 \times 11$ timed out after $>10$ minutes).
 We eliminated this blowup by emitting concrete normalized \ttcode{Vec} literals at every non-empty branch node and checking each single-step transition via a depth-1 equality check \ttcode{vecEqEval} (\code{validChild_of_step_eqEval}), capping all \ttcode{vecFwdCol} nesting at depth $\le 1$ and reducing the entire $6 \times 11$ box to $87.09\,\mathrm{s}$.
 
-Finally, all 24 boxes were certified against the standalone numeric checker \ttcode{PhaseDCompute} and aggregated into \ttcode{All24Numeric.olean}.
-In \ttcode{PhaseDSwar.BridgeCompute} ($\approx 140$ lines), we prove that \code{PhaseDSwar.suffixCount} and \code{PhaseDCompute.suffixCount} agree on all $m < 2^a$ and that \code{PhaseDSwar.ValidRest} implies \code{PhaseDCompute.ValidRest}, transferring all 24 verified root theorems to \code{PhaseDSwar.ValidSearchState} in seconds without recomputing any box.
+Finally, to decouple the 3-hour multi-core box certification from Phase~C refactoring, we maintained two parallel namespaces: \ttcode{PhaseDCompute} is a zero-\ttcode{Domino32}-dependency mirror of the pure numeric DP, trie verifier, and search-state predicates, whereas \ttcode{PhaseDSwar} imports \ttcode{Domino32} and connects them to geometric boards and \ttcode{Domino32.TilingCount}.
+Specifically, in both namespaces, \ttcode{ValidRest a S r used spent prev seen rest} asserts that a suffix \ttcode{rest} of length $r$ satisfies the four column-level constraints above (non-empty columns $< 2^a$, $\mathrm{used} + \mathrm{sumPopcount}_a(\mathrm{rest}) = 32$, $\mathrm{spent} + \mathrm{spentCols}_a(\mathrm{prev}, \mathrm{seen}, \mathrm{rest}) \le S$, full row coverage with \ttcode{seen}, and adjacent-column intersection), and \ttcode{ValidSearchState a S r used spent prev seen v} asserts that $v$ is well-formed of depth $a$ and $\langle v, \mathrm{suffixCount}_a(\mathrm{rest}) \rangle \neq 2000$ for every \ttcode{rest} satisfying \ttcode{ValidRest}.
+All 24 boxes were certified against \ttcode{PhaseDCompute} and aggregated into \ttcode{All24Numeric.olean}.
+In \ttcode{PhaseDSwar.BridgeCompute} ($\approx 140$ lines), we prove that \code{PhaseDSwar.suffixCount} and \code{PhaseDCompute.suffixCount} agree on all $m < 2^a$ and that \code{PhaseDSwar.ValidRest} implies \code{PhaseDCompute.ValidRest}, immediately transferring all 24 verified root theorems to \code{PhaseDSwar.ValidSearchState} at the root vector \ttcode{Vec.e0 a} in seconds without recomputing any box.
+For each box $(a,b) \in \text{\ttcode{Domino32.boxDimensions24}}$, \code{PhaseDSwar.box_ne_2000_of_validRoot} splits any connected 32-cell board in true box $a \times b$ into $E(B) \le 46$ (discharged by Proposition~\ref{prop:pillar2}) vs.\ $E(B) \ge 47$ (encoded via \ttcode{boardCols} into \ttcode{ValidRest} and discharged by \ttcode{ValidSearchState}), yielding \code{PhaseDSwar.All24.hPillar4}, which feeds directly into \code{Domino32.no_below_34_of_pillar4} to close Theorem~\ref{thm:main}.
 
 \section{Verification Statistics and Trusted Computing Base}
 
@@ -419,7 +444,7 @@ Table~\ref{tab:all24} reports the exact per-box certificate sizes and timings.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete Lean~4.20.0 pure-kernel verification statistics for all 24 bounding boxes (16 cores per box). In addition to the $916{,}134$ search nodes and $902{,}805$ exact $W$-table transitions listed below, the $41{,}043$ aggregated $\mathrm{Agg}_r$ vectors are verified via $350{,}990$ separate pointwise dominance checks (\ttcode{TableAggSound}). Every box compiled with 0 errors, 0 warnings, and axioms \ttcode{[propext, Classical.choice, Quot.sound]}.}
+\caption{Complete Lean~4.20.0 pure-kernel verification statistics for all 24 bounding boxes (16 cores per box). In addition to the $916{,}134$ search nodes and $902{,}805$ exact $W$-table transitions listed below, the $41{,}043$ aggregated $\mathrm{Agg}_r$ vectors are verified via $350{,}990$ separate pointwise dominance checks (\ttcode{TableAggSound}). \ttcode{Wall (s)} includes Python runner orchestration overhead, whereas \ttcode{Worker (s)} sums only \ttcode{lean} subprocess elapsed times (hence \ttcode{Wall} slightly exceeds \ttcode{Worker} on single-shard boxes such as $4 \times 8$, $4 \times 13$, and $5 \times 7$). In the $4 \times 8$ box, $4 \cdot 8 = 32$ forces every column to be completely filled (\ttcode{1111}), leaving only the unique $9$-node path ($r = 8, \dots, 0$) to the full $4 \times 8$ rectangle ($T(B) = 2{,}245 \neq 2000$) with $0$ $W$-table transitions needed beyond the $16$ base entries. Every box compiled with 0 errors, 0 warnings, and axioms \ttcode{[propext, Classical.choice, Quot.sound]}.}
 \label{tab:all24}
 \footnotesize
 \setlength{\tabcolsep}{5.5pt}
