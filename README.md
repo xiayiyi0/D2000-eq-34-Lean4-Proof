@@ -19,7 +19,7 @@ This repository contains the complete, self-contained Lean 4.20.0 formalization,
 > theorem D_2000_eq_34 : IsMinDominoArea 2000 34
 > ```
 
-Hence $D(2000) = 34$ for Erich Friedman's *Math Magic* (May 2000) problem *"Counting Domino Tilings"*, settling the open gap between $30 \le D(2000) \le 34$.
+Hence $D(2000) = 34$ for Erich Friedman's May 2000 *Math Magic* Problem of the Month, settling the open gap between $30 \le D(2000) \le 34$.
 
 ## Axioms & Soundness Guarantees
 - **Lean version**: `Lean 4.20.0` (`lean-toolchain` + `lake-manifest.json`, **zero external dependencies / no Mathlib**).
@@ -48,7 +48,7 @@ Hence $D(2000) = 34$ for Erich Friedman's *Math Magic* (May 2000) problem *"Coun
 - `tools/`:
   - `gen_box.cpp`: Exact C++ certificate generator (no SWAR, no `min 2000` capping, no V4/D4 symmetry).
   - `run_box.py`: Multi-core parallel Lean 4 build & axiom verification runner.
-- `paper/main.tex` & `paper/main.pdf`: arXiv-ready paper (*An Unconditional Lean 4 Proof that $D(2000) = 34$*).
+- `paper/main.tex` & `paper/main.pdf`: arXiv-ready paper (*Determining $D(2000) = 34$: A Kasteleyn–Schur Bound and Verified Exhaustive Reduction*, 16 pages including formal-verification appendices).
 - `receipts/`:
   - `FINAL-D2000-EQ-34-AXIOMS.log`: Verbatim `#check` and `#print axioms` output for `Statement.D_2000_eq_34` and `PhaseDSwar.All24.*`.
   - `ALL24-AXIOMS.log` & `ALL24-VERIFIED-SUMMARY.json`: Per-box statistics and axiom logs for all 24 bounding boxes.
